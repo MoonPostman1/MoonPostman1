@@ -8,13 +8,14 @@
 
 <img src="./assets/pilot-id.svg" width="100%" alt="月球邮航员 MoonPostman 的 ASCII 头像与动态呼号，专注产品与交付、LLM 应用、AI Agent 和 RAG。">
 
-## 在做的工作台
+<a id="在做的工作台"></a>
+<h2 align="center">作品聚光灯</h2>
 
 <p>
 <a href="https://github.com/MoonPostman1/product-image-studio">
   <picture>
     <source media="(max-width: 640px)" srcset="./assets/projects/image-studio-mobile.svg">
-    <img src="./assets/projects/image-studio.svg" width="100%" alt="主打作品 · 影像舱｜布景 · 商品图 Agent。上传商品照，选择场景，生成并下载图片。进入项目仓库。">
+    <img src="./assets/projects/image-studio.svg" width="100%" alt="影像舱｜布景 · 商品图 Agent。7 种画幅，每次可生成 1 至 4 张商品图。查看项目仓库。">
   </picture>
 </a>
 </p>
@@ -23,7 +24,7 @@
 <a href="https://github.com/MoonPostman1/ewb-writing-workbench">
   <picture>
     <source media="(max-width: 640px)" srcset="./assets/projects/writing-workbench-mobile.svg">
-    <img src="./assets/projects/writing-workbench.svg" width="100%" alt="精选作品 · 编辑舱｜升维写作台。从素材到草稿，支持 AI 时事、个人随笔与离线写作。进入项目仓库。">
+    <img src="./assets/projects/writing-workbench.svg" width="100%" alt="编辑舱｜升维写作台。两条写作轨道，可拆解三个写作角度，支持离线成稿。查看项目仓库。">
   </picture>
 </a>
 </p>
