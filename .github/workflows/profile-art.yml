@@ -17,6 +17,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Generate lunar mail panels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lunar-art"
+          "$RUNNER_TEMP/lunar-art/bin/pip" install -r scripts/requirements.txt
+          "$RUNNER_TEMP/lunar-art/bin/python" scripts/lunar_panels.py
       - name: Draw contribution snakes
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
         with:
@@ -32,6 +39,7 @@ jobs:
       - name: Publish updated artwork
         run: |
           cp profile-3d-contrib/profile-green-animate.svg assets/contributions-3d.svg
+          git add assets/pilot-id.svg assets/delivery-calendar.svg assets/ground-signal.svg
           git add assets/snake.svg assets/snake-dark.svg assets/contributions-3d.svg
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh contribution artwork'

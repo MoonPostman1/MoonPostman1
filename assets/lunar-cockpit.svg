@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="396" viewBox="0 0 1080 396" role="img" aria-labelledby="title desc">
   <title id="title">Welcome to my profile! · MoonPostman</title>
-  <desc id="desc">从驾驶舱眺望青蓝与玫红的月球，一艘载着信件的小邮船掠过舷窗。MoonPostman 关注 LLM 应用、AI Agent 和 RAG。</desc>
+  <desc id="desc">从驾驶舱眺望青蓝与玫红的月球，一艘载着信件的小邮船沿倾斜的椭圆轨道环绕月球。MoonPostman 关注 LLM 应用、AI Agent 和 RAG。</desc>
   <defs>
     <linearGradient id="space" x2="1" y2="0" gradientUnits="objectBoundingBox">
       <stop stop-color="#0b1e30"/><stop offset=".48" stop-color="#10162d"/><stop offset="1" stop-color="#211535"/>
@@ -17,11 +17,21 @@
     </pattern>
     <clipPath id="window"><path d="M21 43h1038v237l-59 45H80l-59-45Z"/></clipPath>
     <clipPath id="disc"><circle cx="812" cy="169" r="107"/></clipPath>
+    <g id="post-ship" transform="scale(.55)">
+      <path d="m-96 10 102-2 3 8Z" fill="url(#plume)"/>
+      <path d="m-60 19 69-6" stroke="#64e8df" opacity=".7"/>
+      <path d="m-9 6 26-7 12-24 13-3-4 24L66 1 84 8 55 14 27 14 8 34-6 35 6 14-10 13Z" fill="#6a7898" stroke="#c6ecdf" stroke-width="1.6"/>
+      <path d="m4 6 33-7L65 2 42 6 14 10Z" fill="#edc8c6"/>
+      <path d="m11 13 30-7 32 2-20 6-27 1-23 14Z" fill="#373c58"/>
+      <path d="m39-1 13-5 12 6-17 2Z" fill="#70e6dc" stroke="#243248"/>
+      <g transform="translate(9 4) skewY(-10)" fill="#233a50" stroke="#8afff2" stroke-width="1.1"><rect width="14" height="8"/><path d="m0 0 7 5 7-5" fill="none"/></g>
+    </g>
+    <path id="mail-orbit" d="M-190 0 A190 48 0 0 1 190 0 A190 48 0 0 1 -190 0Z"/>
     <style>
       .mono{font-family:Menlo,Consolas,monospace}.type{font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;letter-spacing:-4px}
-      .signal{animation:signal 4s ease-in-out infinite alternate}.courier{animation:drift 8s ease-in-out infinite alternate}
-      @keyframes signal{from{opacity:.4}to{opacity:1}}@keyframes drift{from{transform:translate(0,0)}to{transform:translate(6px,-3px)}}
-      @media(prefers-reduced-motion:reduce){.signal,.courier{animation:none}}
+      .signal{animation:signal 4s ease-in-out infinite alternate}.still-ship{display:none}
+      @keyframes signal{from{opacity:.4}to{opacity:1}}
+      @media(prefers-reduced-motion:reduce){.signal{animation:none}.orbit-ship{display:none}.still-ship{display:inline}}
     </style>
   </defs>
   <rect width="1080" height="396" rx="14" fill="#080f1d"/>
@@ -31,9 +41,9 @@
     <rect x="20" y="42" width="1040" height="285" fill="url(#space)"/>
     <ellipse cx="811" cy="193" rx="253" ry="194" fill="url(#halo)"/>
     <rect x="20" y="43" width="1040" height="283" fill="url(#stars)"/>
-    <g fill="none" stroke="#78709b" opacity=".6">
-      <ellipse cx="803" cy="181" rx="206" ry="69" transform="rotate(-24 803 181)" stroke-dasharray="4 6"/>
-      <path d="M525 269q221-136 526-108" stroke-width=".7"/>
+    <g transform="translate(812 169) rotate(-17)">
+      <use xlink:href="#mail-orbit" fill="none" stroke="#a588b4" stroke-dasharray="4 5"/>
+      <g class="orbit-ship" id="far-courier"><animateMotion dur="12s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#mail-orbit"/></animateMotion><use xlink:href="#post-ship"/></g>
     </g>
     <!-- Engraved contour lines and maria on the lunar disc -->
     <circle cx="812" cy="169" r="107" fill="url(#luna)"/>
@@ -100,7 +110,14 @@
       <path d="M700 271.2 703 270.6 706 270.1 709 269.8 712 269.6 715 269.5 718 269.4 721 269.4 724 269.2 727 269.0 730 268.8 733 268.4 736 268.0 739 267.7 742 267.4 745 267.2 748 267.2 751 267.5 754 268.0 757 268.7 760 269.7 763 270.8 766 271.9 769 273.1 772 274.2 775 275.0 778 275.7 781 276.0 784 276.1 787 275.8 790 275.3 793 274.6 796 273.8 799 273.0 802 272.2 805 271.5 808 270.9 811 270.5 814 270.1 817 270.0 820 269.8 823 269.8 826 269.6 829 269.5 832 269.2 835 268.8 838 268.4 841 268.0 844 267.5 847 267.2 850 267.0 853 267.0 856 267.2 859 267.7 862 268.4 865 269.4 868 270.5 871 271.7 874 272.8 877 273.9 880 274.8 883 275.5 886 275.9 889 275.9 892 275.7 895 275.3 898 274.7 901 273.9 904 273.2 907 272.4 910 271.7 913 271.2 916 270.8 919 270.5 922 270.3 925 270.2"/>
       </g>
     </g>
-    <path d="M635 253c-14 31 59 25 162-5s195-91 178-109" fill="none" stroke="#f0accf" stroke-width="1.6"/>
+    <g transform="translate(812 169) rotate(-17)">
+      <path d="M190 0A190 48 0 0 1 -190 0" fill="none" stroke="#f0accf" stroke-width="1.6"/>
+      <g class="orbit-ship" id="near-courier" opacity="0">
+        <animate attributeName="opacity" values="0;1;0" keyTimes="0;.5;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+        <animateMotion dur="12s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#mail-orbit"/></animateMotion><use xlink:href="#post-ship"/>
+      </g>
+      <g class="still-ship" transform="translate(-190) rotate(-90)"><use xlink:href="#post-ship"/></g>
+    </g>
     <!-- Mountain silhouette dissolving into a wireframe horizon -->
     <path d="m392 298 94-18 35-15 35 9 58-30 20 7 20-10 50 25 33-13 22 8 31-19 21 9 64-37 36 11 18-10 47 21 42-33 58 22 22-10v124H392Z" fill="#211f3d"/>
     <path d="m525 301 72-22 28-15 20 6 42-13 44 21 37-16 23 8 51-25 44 14 48-26 52 15 29-8 54 28v68H525Z" fill="#111930" stroke="#63456e"/>
@@ -108,16 +125,6 @@
     <g stroke="#87649c" fill="none" opacity=".6"><path d="M372 293h696M358 300h710M342 311h726M310 327h758"/>
       <path d="m665 293-142 42m175-42-97 42m134-42-45 42m79-42 12 42m22-42 66 42m-31-42 127 42m-94-42 162 42"/>
     </g>
-    <!-- A winged mail courier and its ion wake -->
-    <g class="courier"><g transform="translate(626 202) rotate(-15)">
-      <path d="m-96 10 102-2 3 8Z" fill="url(#plume)"/>
-      <path d="m-60 19 69-6" stroke="#64e8df" opacity=".7"/>
-      <path d="m-9 6 26-7 12-24 13-3-4 24L66 1 84 8 55 14 27 14 8 34-6 35 6 14-10 13Z" fill="#6a7898" stroke="#c6ecdf" stroke-width="1.6"/>
-      <path d="m4 6 33-7L65 2 42 6 14 10Z" fill="#edc8c6"/>
-      <path d="m11 13 30-7 32 2-20 6-27 1-23 14Z" fill="#373c58"/>
-      <path d="m39-1 13-5 12 6-17 2Z" fill="#70e6dc" stroke="#243248"/>
-      <g transform="translate(9 4) skewY(-10)" fill="#233a50" stroke="#8afff2" stroke-width="1.1"><rect width="14" height="8"/><path d="m0 0 7 5 7-5" fill="none"/></g>
-    </g></g>
     <!-- Heads-up display and wordmark -->
     <g fill="none" stroke="#7de5dc" opacity=".65">
       <path d="M576 122v-11h11m383 0h11v11m0 125v11h-11"/>

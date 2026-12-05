@@ -1,10 +1,12 @@
-<img src="./assets/lunar-cockpit.svg" width="100%" alt="Welcome to my profile! MoonPostman 的月球邮航驾驶舱。青色仪表框内，一艘邮船正穿过霓虹月面的轨道。">
+<a href="./assets/lunar-orbit.gif"><img src="./assets/lunar-cockpit.svg" width="100%" alt="Welcome to my profile! MoonPostman 的月球邮航驾驶舱。青色仪表框内，一艘邮船沿椭圆轨道绕月飞行。"></a>
 
 <p align="center">
   <img src="./assets/hello.svg" width="600" alt="Hi there, I'm MoonPostman1!">
 </p>
 
 我做产品和交付，关注 LLM 应用、AI Agent 和 RAG。我喜欢把业务里反复要做的事变成顺手的工具，比如把一张商品照变成一组成图，或把散落的素材整理成一篇文章。
+
+<img src="./assets/pilot-id.svg" width="100%" alt="月球邮航员 MoonPostman 的 ASCII 头像与动态呼号，专注产品与交付、LLM 应用、AI Agent 和 RAG。">
 
 ## 在做的工作台
 
@@ -20,13 +22,20 @@
 
 ## 航行日志 · GitHub 贡献
 
+<img src="./assets/delivery-calendar.svg" width="100%" alt="月面投递记录：近一年的 GitHub 贡献日历与巡航邮船。">
+
+<img src="./assets/ground-signal.svg" width="100%" alt="地面站信号：公开仓库、近一年贡献、获星、关注者，以及按仓库数统计的主要语言。">
+
+<details>
+  <summary>查看贡献贪吃蛇与三维日历</summary>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
   <img src="./assets/snake.svg" width="100%" alt="贪吃蛇沿着 MoonPostman1 的 GitHub 贡献日历移动">
 </picture>
 
-<details>
-  <summary>展开三维贡献日历</summary>
 
   <img src="./assets/contributions-3d.svg" width="100%" alt="MoonPostman1 的三维贡献日历">
 </details>
+
+<sub>邮航仪表设计改编自 [Jenesyx 的 Aqua Launch](https://github.com/Jenesyx/pretty-github/tree/master/Aqua-Launch)。</sub>
