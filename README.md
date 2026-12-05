@@ -44,17 +44,3 @@
 <img src="./assets/delivery-calendar.svg" width="100%" alt="月面投递记录：近一年的 GitHub 贡献日历与巡航邮船。">
 
 <img src="./assets/ground-signal.svg" width="100%" alt="地面站信号：公开仓库、近一年贡献、获星、关注者，以及按仓库数统计的主要语言。">
-
-<details>
-  <summary>查看贡献贪吃蛇与三维日历</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
-  <img src="./assets/snake.svg" width="100%" alt="贪吃蛇沿着 MoonPostman1 的 GitHub 贡献日历移动">
-</picture>
-
-
-  <img src="./assets/contributions-3d.svg" width="100%" alt="MoonPostman1 的三维贡献日历">
-</details>
-
-<sub>邮航仪表设计改编自 [Jenesyx 的 Aqua Launch](https://github.com/Jenesyx/pretty-github/tree/master/Aqua-Launch)。</sub>
