@@ -1,6 +1,10 @@
-<img src="./assets/lunar-cockpit.svg" width="100%" alt="MoonPostman 的月球邮航驾驶舱。青色仪表框内，一艘邮船正穿过霓虹月面的轨道。">
+<img src="./assets/lunar-cockpit.svg" width="100%" alt="Welcome to my profile! MoonPostman 的月球邮航驾驶舱。青色仪表框内，一艘邮船正穿过霓虹月面的轨道。">
 
-我是 **MoonPostman**，做产品和交付，关注 LLM 应用、AI Agent 和 RAG。我喜欢把业务里反复要做的事变成顺手的工具，比如把一张商品照变成一组成图，或把散落的素材整理成一篇文章。
+<p align="center">
+  <img src="./assets/hello.svg" width="600" alt="Hi there, I'm MoonPostman1!">
+</p>
+
+我做产品和交付，关注 LLM 应用、AI Agent 和 RAG。我喜欢把业务里反复要做的事变成顺手的工具，比如把一张商品照变成一组成图，或把散落的素材整理成一篇文章。
 
 ## 在做的工作台
 

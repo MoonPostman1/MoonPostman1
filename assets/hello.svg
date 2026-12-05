@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 54" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="72" viewBox="0 0 600 72" role="img" aria-labelledby="title">
   <title id="title">Hi there, I'm MoonPostman1!</title>
   <style>
-    .line { animation: type 4s steps(27,end) both; }
-    @keyframes type { from { width: 0; } to { width: 462px; } }
-    @media (prefers-reduced-motion: reduce) { .line { animation: none; } }
+    .message { animation: receive 1.8s steps(26, end) both; }
+    @keyframes receive { from { width: 0; } to { width: 438px; } }
+    @media (prefers-reduced-motion: reduce) { .message { animation: none; } }
   </style>
-  <defs><clipPath id="reveal"><rect class="line" x="52" y="0" width="462" height="54"/></clipPath></defs>
-  <text x="280" y="36" text-anchor="middle" fill="#278fa3" font-size="25" font-family="monospace" font-weight="bold" clip-path="url(#reveal)">Hi there, I'm MoonPostman1!</text>
+  <defs>
+    <clipPath id="reveal"><rect class="message" x="84" y="14" width="438" height="45"/></clipPath>
+  </defs>
+  <path d="M15 3h582v50l-16 16H3V15Z" fill="#101b2c" stroke="#456574" stroke-width="2"/>
+  <path d="M4 36V15L16 3h61" fill="none" stroke="#84e8df" stroke-width="3"/>
+  <g transform="translate(26 24)" fill="none" stroke="#8dece1" stroke-width="2.4" stroke-linejoin="round">
+    <rect width="34" height="24" rx="2"/><path d="m1 2 16 12L33 2"/>
+  </g>
+  <text x="84" y="45" font-size="26" font-weight="bold" font-family="Menlo,Consolas,monospace" fill="#a2f3e9" clip-path="url(#reveal)">Hi there, I'm MoonPostman1!</text>
+  <path d="M532 36h7l4-7 5 17 6-26 5 20 4-4h8" fill="none" stroke="#ec9dc5" stroke-width="2" stroke-linejoin="round"/>
 </svg>
