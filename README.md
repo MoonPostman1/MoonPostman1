@@ -4,8 +4,6 @@
   <img src="./assets/hello.svg" width="600" alt="Hi there, I'm MoonPostman1!">
 </p>
 
-我做产品和交付，关注 LLM 应用、AI Agent 和 RAG。我喜欢把业务里反复要做的事变成顺手的工具，比如把一张商品照变成一组成图，或把散落的素材整理成一篇文章。
-
 <img src="./assets/pilot-id.svg" width="100%" alt="月球邮航员 MoonPostman 的 ASCII 头像与动态呼号，专注产品与交付、LLM 应用、AI Agent 和 RAG。">
 
 <a id="在做的工作台"></a>
