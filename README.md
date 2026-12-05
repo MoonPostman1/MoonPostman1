@@ -10,15 +10,35 @@
 
 ## 在做的工作台
 
-### [布景 · 商品图 Agent ↗](https://github.com/MoonPostman1/product-image-studio)
+<p>
+<a href="https://github.com/MoonPostman1/product-image-studio">
+  <picture>
+    <source media="(max-width: 640px)" srcset="./assets/projects/image-studio-mobile.svg">
+    <img src="./assets/projects/image-studio.svg" width="100%" alt="主打作品 · 影像舱｜布景 · 商品图 Agent。上传商品照，选择场景，生成并下载图片。进入项目仓库。">
+  </picture>
+</a>
+</p>
 
-给商品拍一张照，选好尺寸、场景和数量，就能跟着进度看它逐张出图，挑中哪张就下载哪张。浏览器用 JavaScript 压缩原图，Node.js 在本地管理凭据并接收进度，Dify Chatflow 负责编排生成流程。
+<p>
+<a href="https://github.com/MoonPostman1/ewb-writing-workbench">
+  <picture>
+    <source media="(max-width: 640px)" srcset="./assets/projects/writing-workbench-mobile.svg">
+    <img src="./assets/projects/writing-workbench.svg" width="100%" alt="精选作品 · 编辑舱｜升维写作台。从素材到草稿，支持 AI 时事、个人随笔与离线写作。进入项目仓库。">
+  </picture>
+</a>
+</p>
 
-### [升维写作台 ↗](https://github.com/MoonPostman1/ewb-writing-workbench)
+<details>
+<summary>项目索引与运行说明</summary>
 
-同一份素材，可以从 AI 时事或个人随笔两个方向下笔。在画布上挑选写作角度，生成草稿，再逐段精修。两条轨道都能离线使用，也可以接入自己的模型，把文章排成适合公众号的版式。
+| 工作台 | 如何使用 |
+| --- | --- |
+| [布景 · 商品图 Agent](https://github.com/MoonPostman1/product-image-studio#readme) | 本地配置 Dify Chatflow，上传商品照。浏览器压缩原图，Node.js 接收进度，成图可逐张下载。 |
+| [升维写作台](https://github.com/MoonPostman1/ewb-writing-workbench#readme) | 打开本地 HTML 即可写作，也可以接入自己的模型。选题、成稿、精修后可导出或排成公众号版式。 |
 
 [浏览我的公开仓库 →](https://github.com/MoonPostman1?tab=repositories)
+
+</details>
 
 ## 航行日志 · GitHub 贡献
 
