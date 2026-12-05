@@ -14,8 +14,8 @@
 <p>
 <a href="https://github.com/MoonPostman1/product-image-studio">
   <picture>
-    <source media="(max-width: 640px)" srcset="./assets/projects/image-studio-mobile.svg">
-    <img src="./assets/projects/image-studio.svg" width="100%" alt="影像舱｜布景 · 商品图 Agent。7 种画幅，每次可生成 1 至 4 张商品图。查看项目仓库。">
+    <source media="(max-width: 640px)" srcset="./assets/projects/image-studio-mobile-spotlight-a796e09c.svg">
+    <img src="./assets/projects/image-studio-spotlight-16016f5d.svg" width="100%" alt="影像舱｜布景 · 商品图 Agent。7 种画幅，每次可生成 1 至 4 张商品图。查看项目仓库。">
   </picture>
 </a>
 </p>
@@ -23,8 +23,8 @@
 <p>
 <a href="https://github.com/MoonPostman1/ewb-writing-workbench">
   <picture>
-    <source media="(max-width: 640px)" srcset="./assets/projects/writing-workbench-mobile.svg">
-    <img src="./assets/projects/writing-workbench.svg" width="100%" alt="编辑舱｜升维写作台。两条写作轨道，可拆解三个写作角度，支持离线成稿。查看项目仓库。">
+    <source media="(max-width: 640px)" srcset="./assets/projects/writing-workbench-mobile-spotlight-d4965bfb.svg">
+    <img src="./assets/projects/writing-workbench-spotlight-222c7c31.svg" width="100%" alt="编辑舱｜升维写作台。两条写作轨道，可拆解三个写作角度，支持离线成稿。查看项目仓库。">
   </picture>
 </a>
 </p>
