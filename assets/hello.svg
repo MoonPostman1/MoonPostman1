@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 54" role="img" aria-labelledby="title">
+  <title id="title">Hi there, I'm MoonPostman1!</title>
+  <style>
+    .line { animation: type 4s steps(27,end) both; }
+    @keyframes type { from { width: 0; } to { width: 462px; } }
+    @media (prefers-reduced-motion: reduce) { .line { animation: none; } }
+  </style>
+  <defs><clipPath id="reveal"><rect class="line" x="52" y="0" width="462" height="54"/></clipPath></defs>
+  <text x="280" y="36" text-anchor="middle" fill="#278fa3" font-size="25" font-family="monospace" font-weight="bold" clip-path="url(#reveal)">Hi there, I'm MoonPostman1!</text>
+</svg>
