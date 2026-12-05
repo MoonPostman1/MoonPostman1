@@ -1,33 +1,28 @@
-<p align="center">
-  <img src="./assets/Bottom_up.svg" width="100%" alt="Welcome to my profile!">
-</p>
+<img src="./assets/lunar-cockpit.svg" width="100%" alt="MoonPostman 的月球邮航驾驶舱。青色仪表框内，一艘邮船正穿过霓虹月面的轨道。">
 
-<p align="center">
-  <a href="https://github.com/MoonPostman1?tab=repositories"><img alt="我的公开仓库" src="https://img.shields.io/badge/GitHub-MoonPostman1-24292f?logo=github"></a>
-  <a href="https://github.com/MoonPostman1/product-image-studio"><img alt="查看商品图工作台" src="https://img.shields.io/badge/AI%20Studio-Dify-6b5ce7"></a>
-</p>
+我是 **MoonPostman**，做产品和交付，关注 LLM 应用、AI Agent 和 RAG。我喜欢把业务里反复要做的事变成顺手的工具，比如把一张商品照变成一组成图，或把散落的素材整理成一篇文章。
 
-<img src="./assets/header.png" width="100%" alt="开发工具插画横幅">
+## 在做的工作台
 
-<p align="center"><img src="./assets/hello.svg" width="560" alt="Hi there, I'm MoonPostman1!"></p>
+### [布景 · 商品图 Agent ↗](https://github.com/MoonPostman1/product-image-studio)
 
-### 我在做什么
+给商品拍一张照，选好尺寸、场景和数量，就能跟着进度看它逐张出图，挑中哪张就下载哪张。浏览器用 JavaScript 压缩原图，Node.js 在本地管理凭据并接收进度，Dify Chatflow 负责编排生成流程。
 
-[**布景 · 商品图 Agent**](https://github.com/MoonPostman1/product-image-studio) 是一个本地商品图工作台。上传一张商品照，选择尺寸和场景，就能看到生成进度，并逐张下载成图。
+### [升维写作台 ↗](https://github.com/MoonPostman1/ewb-writing-workbench)
 
-| 项目技术 | 用途 |
-| --- | --- |
-| ![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?logo=javascript&logoColor=222222) | 在浏览器中压缩商品照、展示进度和预览生成结果 |
-| ![Node.js](https://img.shields.io/badge/Node.js-417e38?logo=nodedotjs&logoColor=white) | 在本地管理凭据并处理流式响应 |
-| ![Dify](https://img.shields.io/badge/Dify-155eef) | 通过 Chatflow 编排商品图生成流程 |
+同一份素材，可以从 AI 时事或个人随笔两个方向下笔。在画布上挑选写作角度，生成草稿，再逐段精修。两条轨道都能离线使用，也可以接入自己的模型，把文章排成适合公众号的版式。
 
-### GitHub 贡献
+[浏览我的公开仓库 →](https://github.com/MoonPostman1?tab=repositories)
+
+## 航行日志 · GitHub 贡献
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
-  <img src="./assets/snake.svg" width="100%" alt="贪吃蛇沿着 MoonPostman1 的贡献日历移动">
+  <img src="./assets/snake.svg" width="100%" alt="贪吃蛇沿着 MoonPostman1 的 GitHub 贡献日历移动">
 </picture>
 
-<img src="./assets/contributions-3d.svg" width="100%" alt="MoonPostman1 的三维贡献日历">
+<details>
+  <summary>展开三维贡献日历</summary>
 
-<img src="./assets/Bottom_down.svg" width="100%" alt="">
+  <img src="./assets/contributions-3d.svg" width="100%" alt="MoonPostman1 的三维贡献日历">
+</details>
