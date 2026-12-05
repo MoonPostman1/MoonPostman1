@@ -14,8 +14,8 @@
 <p>
 <a href="https://github.com/MoonPostman1/product-image-studio">
   <picture>
-    <source media="(max-width: 640px)" srcset="./assets/projects/image-studio-mobile-spotlight-a796e09c.svg">
-    <img src="./assets/projects/image-studio-spotlight-16016f5d.svg" width="100%" alt="影像舱｜布景 · 商品图 Agent。7 种画幅，每次可生成 1 至 4 张商品图。查看项目仓库。">
+    <source media="(max-width: 640px)" srcset="./assets/projects/image-studio-mobile-spotlight-a748c532.svg">
+    <img src="./assets/projects/image-studio-spotlight-6ce7e430.svg" width="100%" alt="影像舱｜镜场 · 商品影像工作台。7 种画幅，每次可生成 1 至 4 张商品图。查看项目仓库。">
   </picture>
 </a>
 </p>
@@ -34,7 +34,7 @@
 
 | 工作台 | 如何使用 |
 | --- | --- |
-| [布景 · 商品图 Agent](https://github.com/MoonPostman1/product-image-studio#readme) | 本地配置 Dify Chatflow，上传商品照。浏览器压缩原图，Node.js 接收进度，成图可逐张下载。 |
+| [镜场 · 商品影像工作台](https://github.com/MoonPostman1/product-image-studio#readme) | 本地配置 Dify Chatflow，上传商品照。浏览器压缩原图，Node.js 接收进度，成图可逐张下载。 |
 | [升维写作台](https://github.com/MoonPostman1/ewb-writing-workbench#readme) | 打开本地 HTML 即可写作，也可以接入自己的模型。选题、成稿、精修后可导出或排成公众号版式。 |
 
 [浏览我的公开仓库 →](https://github.com/MoonPostman1?tab=repositories)
