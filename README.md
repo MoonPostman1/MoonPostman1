@@ -45,5 +45,6 @@
 <p align="center">
 <a href="https://github.com/MoonPostman1/product-image-studio"><img src="./assets/projects/atlas-imaging.svg" width="390" alt="α 影像舱 · 镜场。把一张商品照变成一组场景图。进入仓库。"></a>
 <a href="https://github.com/MoonPostman1/ewb-writing-workbench"><img src="./assets/projects/atlas-writing.svg" width="390" alt="β 编辑舱 · 升维写作台。从零散素材到可导出的文章。进入仓库。"></a>
+<a href="https://github.com/MoonPostman1/ClassBee"><img src="./assets/projects/auto/1485425088.svg" width="390" alt="ClassBee · 面向中小学教师的本地学情工作台：按姓名和学号归组批改卷，核对错题后查看学生易错点与班级知识点分布。。进入仓库。"></a>
 </p>
 <!-- product-atlas:end -->
