@@ -41,7 +41,9 @@
 
 ## 月球邮航 · 产品星图
 
+<!-- product-atlas:start -->
 <p align="center">
 <a href="https://github.com/MoonPostman1/product-image-studio"><img src="./assets/projects/atlas-imaging.svg" width="390" alt="α 影像舱 · 镜场。把一张商品照变成一组场景图。进入仓库。"></a>
 <a href="https://github.com/MoonPostman1/ewb-writing-workbench"><img src="./assets/projects/atlas-writing.svg" width="390" alt="β 编辑舱 · 升维写作台。从零散素材到可导出的文章。进入仓库。"></a>
 </p>
+<!-- product-atlas:end -->
