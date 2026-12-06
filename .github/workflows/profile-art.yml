@@ -42,6 +42,6 @@ jobs:
           git add assets/pilot-id.svg assets/delivery-calendar.svg assets/ground-signal.svg
           git add assets/snake.svg assets/snake-dark.svg assets/contributions-3d.svg
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh contribution artwork'
+            git -c user.name="$GITHUB_REPOSITORY_OWNER" -c user.email="${GITHUB_REPOSITORY_OWNER_ID}+${GITHUB_REPOSITORY_OWNER}@users.noreply.github.com" commit -m 'Refresh contribution artwork'
             git push
           fi
