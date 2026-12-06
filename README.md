@@ -1,4 +1,4 @@
-<a href="./assets/lunar-orbit.gif"><img src="./assets/lunar-cockpit.svg" width="100%" alt="Welcome to my profile! MoonPostman 的月球邮航驾驶舱。青色仪表框内，一艘邮船沿椭圆轨道绕月飞行。"></a>
+<a href="https://moonpostman1.github.io/MoonPostman1/"><img src="./assets/lunar-flight-deck.webp" width="100%" alt="MoonPostman1 月球邮航驾驶舱：飞船绕粉色行星飞行。点击进入可交互的 3D 驾驶舱。"></a>
 
 <p align="center">
   <img src="./assets/hello.svg" width="600" alt="Hi there, I'm MoonPostman1!">
