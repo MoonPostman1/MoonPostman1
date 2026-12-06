@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="180" viewBox="0 0 390 180" role="img" aria-labelledby="title desc">
+<title id="title">α · 影像舱 · 镜场</title>
+<desc id="desc">把一张商品照变成一组场景图。打开项目仓库。</desc>
+<defs>
+  <radialGradient id="sky" cx="82%" cy="18%" r="84%"><stop stop-color="#173d49"/><stop offset="1" stop-color="#0b1220"/></radialGradient>
+  <radialGradient id="halo"><stop stop-color="#79eee2" stop-opacity=".62"/><stop offset=".23" stop-color="#79eee2" stop-opacity=".18"/><stop offset="1" stop-color="#79eee2" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="390" height="180" fill="#0b1220"/>
+<rect x=".7" y=".7" width="388.6" height="178.6" rx="12" fill="url(#sky)" stroke="#35465a"/>
+<g fill="#c9dcec">
+  <circle cx="192" cy="125" r="0.8" opacity="0.38"/>
+  <circle cx="123" cy="119" r="0.6" opacity="0.43"/>
+  <circle cx="343" cy="71" r="0.6" opacity="0.54"/>
+  <circle cx="12" cy="80" r="0.8" opacity="0.62"/>
+  <circle cx="348" cy="41" r="1.1" opacity="0.52"/>
+  <circle cx="18" cy="61" r="1.1" opacity="0.36"/>
+  <circle cx="85" cy="12" r="0.8" opacity="0.46"/>
+  <circle cx="327" cy="80" r="0.6" opacity="0.60"/>
+  <circle cx="192" cy="71" r="0.8" opacity="0.60"/>
+  <circle cx="185" cy="131" r="0.8" opacity="0.48"/>
+  <circle cx="95" cy="80" r="1.1" opacity="0.27"/>
+  <circle cx="49" cy="6" r="1.1" opacity="0.42"/>
+  <circle cx="257" cy="44" r="0.8" opacity="0.39"/>
+  <circle cx="242" cy="121" r="0.6" opacity="0.32"/>
+  <circle cx="253" cy="8" r="0.8" opacity="0.63"/>
+  <circle cx="258" cy="8" r="0.8" opacity="0.56"/>
+  <circle cx="69" cy="121" r="1.1" opacity="0.29"/>
+  <circle cx="342" cy="10" r="0.6" opacity="0.57"/>
+  <circle cx="214" cy="99" r="0.6" opacity="0.49"/>
+  <circle cx="344" cy="107" r="1.1" opacity="0.39"/>
+  <circle cx="268" cy="23" r="0.6" opacity="0.39"/>
+  <circle cx="369" cy="28" r="1.1" opacity="0.30"/>
+  <circle cx="11" cy="105" r="1.1" opacity="0.27"/>
+  <circle cx="65" cy="17" r="0.8" opacity="0.32"/>
+  <circle cx="333" cy="70" r="0.6" opacity="0.33"/>
+  <circle cx="12" cy="66" r="1.1" opacity="0.36"/>
+  <circle cx="66" cy="31" r="1.1" opacity="0.32"/>
+  <circle cx="205" cy="109" r="0.6" opacity="0.43"/>
+  <circle cx="380" cy="124" r="0.8" opacity="0.37"/>
+  <circle cx="37" cy="12" r="1.1" opacity="0.34"/>
+  <circle cx="348" cy="70" r="1.1" opacity="0.42"/>
+  <circle cx="117" cy="34" r="0.8" opacity="0.53"/>
+  <circle cx="152" cy="34" r="0.8" opacity="0.45"/>
+  <circle cx="211" cy="65" r="0.6" opacity="0.65"/>
+  <circle cx="213" cy="115" r="1.1" opacity="0.35"/>
+  <circle cx="101" cy="97" r="1.1" opacity="0.47"/>
+  <circle cx="96" cy="109" r="0.6" opacity="0.55"/>
+  <circle cx="18" cy="129" r="0.8" opacity="0.51"/>
+  <circle cx="70" cy="24" r="0.8" opacity="0.58"/>
+  <circle cx="130" cy="125" r="0.6" opacity="0.52"/>
+  <circle cx="264" cy="39" r="0.8" opacity="0.50"/>
+  <circle cx="330" cy="32" r="1.1" opacity="0.55"/>
+</g>
+<g fill="none" stroke="#79eee2" opacity=".17">
+  <path d="M204 97Q257 24 374 17M228 105Q281 43 374 37" stroke-dasharray="2 5"/>
+  <ellipse cx="316" cy="27" rx="44" ry="19" transform="rotate(-28 316 27)"/>
+</g>
+<polyline points="227,82 254,39 286,52 316,27 352,55 324,81 286,52" stroke="#79eee2" stroke-width="1.1" opacity=".74" fill="none"/>
+<g fill="#79eee2"><circle cx="227" cy="82" r="2.1"/><circle cx="254" cy="39" r="2.1"/><circle cx="286" cy="52" r="2.1"/><circle cx="316" cy="27" r="2.1"/><circle cx="352" cy="55" r="2.1"/><circle cx="324" cy="81" r="2.1"/></g>
+<g transform="translate(316 27)"><circle r="28" fill="url(#halo)"/><circle r="11" fill="none" stroke="#79eee2" stroke-opacity=".42"/><path d="M0 -11 2 -2 11 0 2 2 0 11 -2 2 -11 0 -2 -2Z" fill="#79eee2"/><circle r="2.3" fill="white"/></g>
+<g font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+  <text x="19" y="34" fill="#79eee2" font-size="14" font-weight="650">α　影像舱</text>
+  <text x="20" y="82" fill="#f2f6fa" font-size="32" font-weight="700">镜场</text>
+  <text x="20" y="115" fill="#c4d0dd" font-size="16">把一张商品照变成一组场景图</text>
+  <path d="M20 135H370" stroke="#35465a"/>
+  <text x="20" y="161" font-family="monospace" font-size="11" letter-spacing="1.3" fill="#9facbf">LUNAR MAIL / IMAGING</text>
+  <text x="369" y="162" text-anchor="end" fill="#79eee2" font-size="14">进入仓库 ↗</text>
+</g>
+</svg>
