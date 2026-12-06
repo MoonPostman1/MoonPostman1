@@ -17,6 +17,7 @@ from PIL import Image, ImageEnhance, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
+NIGHT_BACKGROUND = '<rect width="100%" height="100%" fill="#0B1220"/>'
 OUTER = "#080f1d"
 BG = "#10192b"
 PANEL = "#101b2c"
@@ -153,6 +154,7 @@ def identity_svg(cfg: dict) -> str:
     css = shared_style() + f""".portrait-ascii{{font:700 {font_size}px ui-monospace,Consolas,monospace;fill:__MINT__}}.ascii{{font:700 11px ui-monospace,Consolas,monospace;fill:__MINT__;letter-spacing:.4px}}.chip{{font:700 11px 'Trebuchet MS',sans-serif;fill:__TEXT__}}.phase-a{{animation:phaseA 3.4s cubic-bezier(.32,.72,0,1) infinite}}.phase-b{{animation:phaseB 3.4s cubic-bezier(.32,.72,0,1) infinite}}@keyframes phaseA{{0%,42%{{opacity:1}}58%,92%{{opacity:0}}100%{{opacity:1}}}}@keyframes phaseB{{0%,42%{{opacity:0}}58%,92%{{opacity:1}}100%{{opacity:0}}}}""".replace("__MINT__", MINT).replace("__TEXT__", TEXT)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="Animated ASCII identity for {escape(cfg['name'])}">
 <defs><linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#294352"/><stop offset=".56" stop-color="#1d2c49"/><stop offset="1" stop-color="#543251"/></linearGradient><radialGradient id="aura"><stop stop-color="{TEAL}" stop-opacity=".22"/><stop offset="1" stop-color="{TEAL}" stop-opacity="0"/></radialGradient>{''.join(portrait_defs)}<clipPath id="type"><rect x="0" y="0" width="520" height="225"><animate attributeName="width" from="0" to="520" dur="2.5s" calcMode="spline" keySplines=".32 .72 0 1" fill="freeze"/></rect></clipPath><style>{css}</style></defs>
+{NIGHT_BACKGROUND}
 <rect width="900" height="380" rx="24" fill="{OUTER}"/><rect x="6" y="6" width="888" height="368" rx="20" fill="url(#shell)" stroke="{HAIR}"/><rect x="18" y="18" width="864" height="344" rx="17" fill="{BG}" stroke="#46556d"/><circle cx="230" cy="185" r="180" fill="url(#aura)"/>
 <circle cx="38" cy="37" r="5" fill="#ff665d"/><circle cx="56" cy="37" r="5" fill="#f5c451"/><circle cx="74" cy="37" r="5" fill="#46d468"/><text x="450" y="41" text-anchor="middle" class="mono">{escape(cfg['username'])} / LUNAR MAIL</text>
 <rect x="32" y="57" width="286" height="292" rx="22" fill="#101a2b" stroke="#42566b"/><text x="48" y="78" class="label">邮航员档案 / PILOT ID</text><g class="portrait-ascii">{''.join(portrait_body)}</g>
@@ -191,6 +193,7 @@ def contributions_svg(cfg: dict, contribution: dict) -> str:
     css = shared_style() + """.cell{animation:cellIn .55s cubic-bezier(.32,.72,0,1) both}.ship{animation:travel 12s cubic-bezier(.65,0,.35,1) infinite}.shot-a{animation:shoot 1.7s cubic-bezier(.32,.72,0,1) infinite}.shot-b{animation:shoot 1.7s .72s cubic-bezier(.32,.72,0,1) infinite}@keyframes cellIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes travel{0%,100%{transform:translateX(0)}50%{transform:translateX(715px)}}@keyframes shoot{0%{opacity:0;transform:translateY(0) scaleY(.4)}18%{opacity:1}75%,100%{opacity:0;transform:translateY(-58px) scaleY(1)}}"""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="292" viewBox="0 0 900 292" role="img" aria-label="Contribution activity for {escape(cfg['username'])}">
 <defs><linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#284454"/><stop offset=".58" stop-color="#24304a"/><stop offset="1" stop-color="#593853"/></linearGradient><style>{css}</style></defs>
+{NIGHT_BACKGROUND}
 <rect width="900" height="292" rx="24" fill="{OUTER}"/><rect x="6" y="6" width="888" height="280" rx="20" fill="url(#shell)" stroke="{HAIR}"/><rect x="28" y="28" width="844" height="236" rx="18" fill="{PANEL}" stroke="#54657d"/>
 <text x="48" y="60" class="title">月面投递记录</text><text x="49" y="79" class="label">{contribution['total']} CONTRIBUTIONS IN THE LAST YEAR</text><text x="712" y="62" class="mono">LESS</text>{''.join(f'<rect x="{750 + i * 14}" y="52" width="10" height="10" rx="2" fill="{color}"/>' for i, color in enumerate(colors))}<text x="847" y="62" text-anchor="end" class="mono">MORE</text>
 {''.join(nodes)}
@@ -239,6 +242,7 @@ def signal_svg(profile, contribution):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{height}" viewBox="0 0 900 {height}" role="img">',
         '<title>地面站信号 · GitHub 账户与公开仓库语言</title>',
+        NIGHT_BACKGROUND,
         f'<rect x="1" y="1" width="898" height="{height-2}" rx="17" fill="{BG}" stroke="{HAIR}"/>',
         f'<g font-family="system-ui,sans-serif" fill="{TEXT}"><text x="32" y="42" font-weight="700" font-size="24">地面站信号</text>',
         f'<text x="865" y="40" fill="{MUTED}" text-anchor="end" font-family="monospace" font-size="14">LUNAR MAIL / TELEMETRY</text>',

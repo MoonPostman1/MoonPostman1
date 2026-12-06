@@ -8,7 +8,8 @@
   <defs>
     <clipPath id="reveal"><rect class="message" x="84" y="14" width="438" height="45"/></clipPath>
   </defs>
-  <path d="M15 3h582v50l-16 16H3V15Z" fill="#101b2c" stroke="#456574" stroke-width="2"/>
+  <rect width="100%" height="100%" fill="#0B1220"/>
+<path d="M15 3h582v50l-16 16H3V15Z" fill="#101b2c" stroke="#456574" stroke-width="2"/>
   <path d="M4 36V15L16 3h61" fill="none" stroke="#84e8df" stroke-width="3"/>
   <g transform="translate(26 24)" fill="none" stroke="#8dece1" stroke-width="2.4" stroke-linejoin="round">
     <rect width="34" height="24" rx="2"/><path d="m1 2 16 12L33 2"/>

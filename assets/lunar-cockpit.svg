@@ -34,7 +34,8 @@
       @media(prefers-reduced-motion:reduce){.signal{animation:none}.orbit-ship{display:none}.still-ship{display:inline}}
     </style>
   </defs>
-  <rect width="1080" height="396" rx="14" fill="#080f1d"/>
+  <rect width="100%" height="100%" fill="#0B1220"/>
+<rect width="1080" height="396" rx="14" fill="#080f1d"/>
   <!-- Angular canopy and instrument rail -->
   <path d="M12 39h1056v246l-63 49H75l-63-49Z" fill="#20273c" stroke="#46506a"/>
   <g clip-path="url(#window)">
