@@ -784,8 +784,9 @@ void main() {
 
       for (let y = 16; y < h; y += 18) {
         c.beginPath(); b.beginPath();
-        for (let x = 0; x <= w; x += 20) {
-          const wy = y + Math.sin(x * 0.009 + y * 0.015) * 16 + Math.cos(x * 0.022 - y * 0.01) * 7;
+        for (let x = 0; x <= w; x += 16) {
+          const longitude = x / w * Math.PI * 2;
+          const wy = y + Math.sin(3 * longitude + y * 0.015) * 16 + Math.cos(7 * longitude - y * 0.01) * 7;
           if (x === 0) { c.moveTo(x, wy); b.moveTo(x, wy); }
           else { c.lineTo(x, wy); b.lineTo(x, wy); }
         }
@@ -895,7 +896,7 @@ void main() {
 
     const ORBIT_RX = 3.12, ORBIT_RZ = 2.34;
     const orbitPts = [];
-    for (let i = 0; i <= 160; i++) {
+    for (let i = 0; i < 160; i++) {
       const a = (i / 160) * Math.PI * 2;
       orbitPts.push(new THREE.Vector3(Math.cos(a) * ORBIT_RX, 0, Math.sin(a) * ORBIT_RZ));
     }
@@ -1116,7 +1117,7 @@ void main() {
       const elapsed = timer.getElapsed();
       const damp = 1 - Math.exp(-4.0 * dt);
 
-      planetMesh.rotation.y += dt * 0.14;
+      planetMesh.rotation.y = elapsed * (Math.PI * 2 / 20);
 
       const u = (elapsed * 0.10 + 0.42) % 1;
       const uNext = (u + 0.008) % 1;
@@ -1128,7 +1129,7 @@ void main() {
       starfighter.lookAt(shipTargetWorld);
       starfighter.rotateZ(0.32);
 
-      textGroup.position.y = 0.04 + Math.sin(elapsed * 1.4) * 0.04;
+      textGroup.position.y = 0.04 + Math.sin(elapsed * (Math.PI * 2 / 5)) * 0.04;
       textGroup.rotation.y = THREE.MathUtils.lerp(textGroup.rotation.y, 0.09 + mx * 0.14, damp);
       textGroup.rotation.x = THREE.MathUtils.lerp(textGroup.rotation.x, -my * 0.07, damp);
 
