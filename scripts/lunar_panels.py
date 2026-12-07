@@ -5,14 +5,14 @@ See licenses/pretty-github.txt. Run with Pillow and an authenticated GitHub CLI.
 
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, deque
 from datetime import date, timedelta
 import json
 from pathlib import Path
 import subprocess
 from xml.sax.saxutils import escape
 
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -79,26 +79,180 @@ def trim(value: object, size: int) -> str:
     return text if len(text) <= size else text[: size - 1].rstrip() + "…"
 
 
-def portrait_lines(cfg: dict, cols: int = 66, max_rows: int = 50) -> list[str]:
+PORTRAIT_PALETTE = [
+    ("#221b20", (34, 27, 32)),     # c0: dark eyelashes / pupils / outlines
+    ("#634637", (99, 70, 55)),     # c1: dark cocoa apron / coffee bean clip
+    ("#94694f", (148, 105, 79)),   # c2: warm cocoa apron / coffee
+    ("#cc9158", (204, 145, 88)),   # c3: amber iris / latte crema
+    ("#f0c67a", (240, 198, 122)),  # c4: golden eye glow
+    ("#6faea0", (111, 174, 160)),  # c5: mint hair shadow
+    ("#98decb", (152, 222, 203)),  # c6: mint hair midtone
+    ("#cbf7ea", (203, 247, 234)),  # c7: mint hair highlight
+    ("#d4c3b0", (212, 195, 176)),  # c8: sweater fold / cup shade
+    ("#efe2d2", (239, 226, 210)),  # c9: cream sweater / ceramic cup
+    ("#f8d8c8", (248, 216, 200)),  # c10: warm cheek blush / skin mid
+    ("#ffefe5", (255, 239, 229)),  # c11: bright skin / hamster / latte heart
+]
+
+
+def _nearest_palette_index(r: int, g: int, b: int) -> int:
+    best_i, best_d = 0, 10**9
+    for idx, (_, (pr, pg, pb)) in enumerate(PORTRAIT_PALETTE):
+        dist = (r - pr) ** 2 * 2 + (g - pg) ** 2 * 4 + (b - pb) ** 2 * 3
+        if dist < best_d:
+            best_d, best_i = dist, idx
+    return best_i
+
+
+def _foreground_mask(source: Image.Image, size: tuple[int, int] = (256, 256)) -> Image.Image:
+    rgb = source.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+    w, h = size
+    px = rgb.load()
+    edges = rgb.convert("L").filter(ImageFilter.GaussianBlur(radius=0.6)).filter(ImageFilter.FIND_EDGES)
+    epx = edges.load()
+
+    bg = [[False] * w for _ in range(h)]
+    cx, cy = (w - 1) / 2.0, (h - 1) / 2.0
+    max_r = min(w, h) * 0.492
+    for y in range(h):
+        for x in range(w):
+            r, g, b = px[x, y]
+            if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 > max_r or (r > 246 and g > 246 and b > 246):
+                bg[y][x] = True
+
+    seeds = [
+        (36, 95), (220, 95), (26, 145), (230, 145),
+        (20, 175), (236, 175), (42, 65), (214, 65),
+        (46, 180), (218, 172), (18, 128), (238, 128),
+        (60, 145), (196, 145),
+    ]
+    queue = deque((sx, sy) for sx, sy in seeds if not bg[sy][sx])
+
+    def is_backdrop(x: int, y: int) -> bool:
+        r, g, b = px[x, y]
+        if epx[x, y] > 17:
+            return False
+        if g > r - 7 and b > 140 and r < 242:
+            return False
+        if r >= 220 and g >= 190 and b >= 152 and (r - g) >= 12 and (r - b) >= 30:
+            return True
+        if (x < int(w * 0.22) or x > int(w * 0.78)) and y < int(h * 0.75):
+            if r >= 225 and g >= 205 and b >= 182 and (r - b) >= 12:
+                return True
+        return False
+
+    while queue:
+        x, y = queue.popleft()
+        if bg[y][x] or not is_backdrop(x, y):
+            continue
+        bg[y][x] = True
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < w and 0 <= ny < h and not bg[ny][nx]:
+                queue.append((nx, ny))
+
+    visited = [[False] * w for _ in range(h)]
+    largest: list[tuple[int, int]] = []
+    for y in range(h):
+        for x in range(w):
+            if not bg[y][x] and not visited[y][x]:
+                comp = []
+                cq = deque([(x, y)])
+                visited[y][x] = True
+                while cq:
+                    cx0, cy0 = cq.popleft()
+                    comp.append((cx0, cy0))
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        nx, ny = cx0 + dx, cy0 + dy
+                        if 0 <= nx < w and 0 <= ny < h and not bg[ny][nx] and not visited[ny][nx]:
+                            visited[ny][nx] = True
+                            cq.append((nx, ny))
+                if len(comp) > len(largest):
+                    largest = comp
+
+    fg = [[False] * w for _ in range(h)]
+    for x, y in largest:
+        fg[y][x] = True
+
+    exterior = [[False] * w for _ in range(h)]
+    eq: deque[tuple[int, int]] = deque()
+    for x in range(w):
+        if not fg[0][x]:
+            eq.append((x, 0)); exterior[0][x] = True
+        if not fg[h - 1][x]:
+            eq.append((x, h - 1)); exterior[h - 1][x] = True
+    for y in range(h):
+        if not fg[y][0]:
+            eq.append((0, y)); exterior[y][0] = True
+        if not fg[y][w - 1]:
+            eq.append((w - 1, y)); exterior[y][w - 1] = True
+    while eq:
+        cx0, cy0 = eq.popleft()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, ny = cx0 + dx, cy0 + dy
+            if 0 <= nx < w and 0 <= ny < h and not fg[ny][nx] and not exterior[ny][nx]:
+                exterior[ny][nx] = True
+                eq.append((nx, ny))
+
+    mask = Image.new("L", size, 0)
+    mpx = mask.load()
+    for y in range(h):
+        for x in range(w):
+            if not exterior[y][x]:
+                mpx[x, y] = 255
+    return mask
+
+
+def portrait_rows(cfg: dict, cols: int = 76, rows: int = 58) -> list[tuple[int, int, list[tuple[int | None, str]]]]:
     path = ROOT / cfg["photo"]
     if not path.exists():
         raise RuntimeError(f"Profile photo not found: {path}")
     with Image.open(path) as source:
-        image = ImageOps.autocontrast(ImageEnhance.Contrast(ImageOps.grayscale(source)).enhance(1.25))
-        rows = min(max_rows, max(1, round(image.height / image.width * cols * 0.78)))
-        small = image.resize((cols, rows), Image.Resampling.LANCZOS)
-        pixels = list(small.getdata())
-    low, high = min(pixels), max(pixels)
-    ramp = " .`:-=+*cs#%@"
-    lines = []
-    for row in range(rows):
-        chars = []
-        for value in pixels[row * cols : (row + 1) * cols]:
-            normalized = (value - low) / max(1, high - low)
-            index = min(len(ramp) - 1, int((1.0 - normalized) * len(ramp)))
-            chars.append(ramp[index])
-        lines.append("".join(chars))
-    return lines
+        rgb = source.convert("RGB")
+        mask = _foreground_mask(rgb, (256, 256))
+        small = rgb.resize((cols, rows), Image.Resampling.LANCZOS).filter(
+            ImageFilter.UnsharpMask(radius=1.1, percent=135, threshold=2)
+        )
+        small_mask = mask.resize((cols, rows), Image.Resampling.LANCZOS)
+        gray = small.convert("L")
+        rpx, mpx, gpx = small.load(), small_mask.load(), gray.load()
+
+    ramp = ".:-=+*o#%@#"
+    output = []
+    for y in range(rows):
+        cells: list[tuple[int | None, str]] = []
+        for x in range(cols):
+            if mpx[x, y] < 110:
+                cells.append((None, " "))
+                continue
+            r, g, b = rpx[x, y]
+            lum = gpx[x, y] / 255.0
+            color_idx = _nearest_palette_index(r, g, b)
+            if lum < 0.28:
+                ch = ":" if lum > 0.16 else "."
+            else:
+                ch = ramp[min(len(ramp) - 1, max(0, int(lum * len(ramp))))]
+            cells.append((color_idx, ch))
+
+        fg_cols = [x for x, (c, _) in enumerate(cells) if c is not None]
+        if not fg_cols:
+            continue
+        left, right = fg_cols[0], fg_cols[-1]
+        runs: list[tuple[int | None, str]] = []
+        cur_c: int | None = -1
+        buf: list[str] = []
+        for c, ch in cells[left : right + 1]:
+            if c != cur_c:
+                if buf:
+                    runs.append((cur_c, "".join(buf)))
+                cur_c = c
+                buf = [ch]
+            else:
+                buf.append(ch)
+        if buf:
+            runs.append((cur_c, "".join(buf)))
+        output.append((y, left, runs))
+    return output
 
 
 def ascii_lines(word: str, alphabet: str, scale_x: int = 2, scale_y: int = 2) -> list[str]:
@@ -123,23 +277,25 @@ def shared_style() -> str:
 
 
 def identity_svg(cfg: dict) -> str:
-    portrait = portrait_lines(cfg)
-    portrait_defs, portrait_body = [], []
-    char_w, line_h, font_size = 4.0, 5.3, 5.9
-    portrait_x, portrait_y = 43.0, 87.0
-    for row, raw in enumerate(portrait):
-        text = raw.rstrip()
-        if not text.strip():
-            continue
-        left = len(text) - len(text.lstrip())
-        segment = text[left:]
-        x = portrait_x + left * char_w
-        y = portrait_y + row * line_h
-        width = len(segment) * char_w
-        begin = row * 0.038
-        portrait_defs.append(f'<clipPath id="portrait-row-{row}"><rect x="{x:.1f}" y="{y - 4.8:.1f}" width="0" height="{line_h + 1:.1f}"><animate attributeName="width" from="0" to="{width:.1f}" begin="{begin:.3f}s" dur=".32s" fill="freeze"/></rect></clipPath>')
-        portrait_body.append(f'<g clip-path="url(#portrait-row-{row})"><text x="{x:.1f}" y="{y:.1f}" textLength="{width:.1f}" lengthAdjust="spacing" xml:space="preserve">{escape(segment)}</text></g>')
-        portrait_body.append(f'<rect x="{x:.1f}" y="{y - 4.8:.1f}" width="{char_w:.1f}" height="{line_h:.1f}" fill="{MINT}" opacity="0"><set attributeName="opacity" to=".9" begin="{begin:.3f}s"/><animate attributeName="x" from="{x:.1f}" to="{x + width:.1f}" begin="{begin:.3f}s" dur=".32s" fill="freeze"/><set attributeName="opacity" to="0" begin="{begin + .32:.3f}s"/></rect>')
+    cols, rows = 76, 58
+    char_w, line_h, font_size = 3.30, 4.35, 5.25
+    cx_card, cy_card = 175.0, 214.0
+    start_x = cx_card - (cols * char_w) / 2.0
+    start_y = cy_card - (rows * line_h) / 2.0 + 4.0
+
+    portrait_body = []
+    for row_idx, left, runs in portrait_rows(cfg, cols=cols, rows=rows):
+        x = start_x + left * char_w
+        y = start_y + row_idx * line_h
+        total_chars = sum(len(seg) for _, seg in runs)
+        width = total_chars * char_w
+        spans = "".join(
+            escape(seg) if color_idx is None else f'<tspan class="c{color_idx}">{escape(seg)}</tspan>'
+            for color_idx, seg in runs
+        )
+        portrait_body.append(
+            f'<text x="{x:.1f}" y="{y:.1f}" textLength="{width:.1f}" lengthAdjust="spacing" xml:space="preserve">{spans}</text>'
+        )
 
     def lettering(alphabet):
         nodes = []
@@ -151,13 +307,26 @@ def identity_svg(cfg: dict) -> str:
 
     line_a, line_b = lettering("$s+"), lettering("#*=")
     skills = "".join(f'<g transform="translate({337 + index * 87} 329)"><rect width="78" height="20" rx="10" fill="#20314a" stroke="#4f697c"/><text x="39" y="14" text-anchor="middle" class="chip">{escape(skill)}</text></g>' for index, skill in enumerate(cfg.get("skills", [])[:6]))
-    css = shared_style() + f""".portrait-ascii{{font:700 {font_size}px ui-monospace,Consolas,monospace;fill:__MINT__}}.ascii{{font:700 11px ui-monospace,Consolas,monospace;fill:__MINT__;letter-spacing:.4px}}.chip{{font:700 11px 'Trebuchet MS',sans-serif;fill:__TEXT__}}.phase-a{{animation:phaseA 3.4s cubic-bezier(.32,.72,0,1) infinite}}.phase-b{{animation:phaseB 3.4s cubic-bezier(.32,.72,0,1) infinite}}@keyframes phaseA{{0%,42%{{opacity:1}}58%,92%{{opacity:0}}100%{{opacity:1}}}}@keyframes phaseB{{0%,42%{{opacity:0}}58%,92%{{opacity:1}}100%{{opacity:0}}}}""".replace("__MINT__", MINT).replace("__TEXT__", TEXT)
+    palette_css = "".join(f".c{i}{{fill:{hx}}}" for i, (hx, _) in enumerate(PORTRAIT_PALETTE))
+    css = (
+        shared_style()
+        + palette_css
+        + f""".portrait-ascii{{font:700 {font_size}px ui-monospace,Consolas,Menlo,monospace}}"""
+        + """.pilot-sway{animation:pilotSway 4.8s ease-in-out infinite}.steam{font:700 8px ui-monospace,Consolas,monospace;fill:#80e7da}.steam-l{animation:steamRise 4.2s ease-in-out infinite}.steam-r{animation:steamRise 4.2s 2.1s ease-in-out infinite}"""
+        + """@keyframes pilotSway{0%,100%{transform:rotate(-2.6deg) translateY(0px)}25%{transform:rotate(0deg) translateY(-2.2px)}50%{transform:rotate(2.6deg) translateY(0px)}75%{transform:rotate(0deg) translateY(-2.2px)}}"""
+        + """@keyframes steamRise{0%{opacity:0;transform:translate(0px,8px)}25%{opacity:.38}75%{opacity:.22}100%{opacity:0;transform:translate(2px,-12px)}}"""
+        + f""".ascii{{font:700 11px ui-monospace,Consolas,monospace;fill:{MINT};letter-spacing:.4px}}.chip{{font:700 11px 'Trebuchet MS',sans-serif;fill:{TEXT}}}.phase-a{{animation:phaseA 3.4s cubic-bezier(.32,.72,0,1) infinite}}.phase-b{{animation:phaseB 3.4s cubic-bezier(.32,.72,0,1) infinite}}@keyframes phaseA{{0%,42%{{opacity:1}}58%,92%{{opacity:0}}100%{{opacity:1}}}}@keyframes phaseB{{0%,42%{{opacity:0}}58%,92%{{opacity:1}}100%{{opacity:0}}}}"""
+    )
+    steam_marks = (
+        '<g class="steam steam-l"><text x="82" y="168">~</text><text x="78" y="152">(</text><text x="83" y="136">~</text></g>'
+        '<g class="steam steam-r"><text x="266" y="168">~</text><text x="270" y="152">)</text><text x="265" y="136">~</text></g>'
+    )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="Animated ASCII identity for {escape(cfg['name'])}">
-<defs><linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#294352"/><stop offset=".56" stop-color="#1d2c49"/><stop offset="1" stop-color="#543251"/></linearGradient><radialGradient id="aura"><stop stop-color="{TEAL}" stop-opacity=".22"/><stop offset="1" stop-color="{TEAL}" stop-opacity="0"/></radialGradient>{''.join(portrait_defs)}<clipPath id="type"><rect x="0" y="0" width="520" height="225"><animate attributeName="width" from="0" to="520" dur="2.5s" calcMode="spline" keySplines=".32 .72 0 1" fill="freeze"/></rect></clipPath><style>{css}</style></defs>
+<defs><linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#294352"/><stop offset=".56" stop-color="#1d2c49"/><stop offset="1" stop-color="#543251"/></linearGradient><radialGradient id="aura"><stop stop-color="{TEAL}" stop-opacity=".22"/><stop offset="1" stop-color="{TEAL}" stop-opacity="0"/></radialGradient><clipPath id="pilot-porthole"><circle cx="175" cy="214" r="127"/></clipPath><clipPath id="portrait-reveal"><rect x="44" y="84" width="262" height="266"><animate attributeName="height" from="0" to="266" dur="1.15s" calcMode="spline" keySplines=".22 .61 .36 1" fill="freeze"/></rect></clipPath><clipPath id="type"><rect x="0" y="0" width="520" height="225"><animate attributeName="width" from="0" to="520" dur="2.5s" calcMode="spline" keySplines=".32 .72 0 1" fill="freeze"/></rect></clipPath><style>{css}</style></defs>
 {NIGHT_BACKGROUND}
 <rect width="900" height="380" rx="24" fill="{OUTER}"/><rect x="6" y="6" width="888" height="368" rx="20" fill="url(#shell)" stroke="{HAIR}"/><rect x="18" y="18" width="864" height="344" rx="17" fill="{BG}" stroke="#46556d"/><circle cx="230" cy="185" r="180" fill="url(#aura)"/>
 <circle cx="38" cy="37" r="5" fill="#ff665d"/><circle cx="56" cy="37" r="5" fill="#f5c451"/><circle cx="74" cy="37" r="5" fill="#46d468"/><text x="450" y="44" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" fill="{MINT}">Hi there, I'm {escape(cfg['username'])}!</text>
-<rect x="32" y="57" width="286" height="292" rx="22" fill="#101a2b" stroke="#42566b"/><text x="48" y="78" class="label">邮航员档案 / PILOT ID</text><g class="portrait-ascii">{''.join(portrait_body)}</g>
+<rect x="32" y="57" width="286" height="292" rx="22" fill="#101a2b" stroke="#42566b"/><text x="48" y="78" class="label">邮航员档案 / PILOT ID</text><circle cx="175" cy="214" r="128" fill="#0c1524" stroke="#2a3f57" stroke-dasharray="3 4"/><g clip-path="url(#pilot-porthole)"><g transform="translate(175 342)"><g class="pilot-sway"><g transform="translate(-175 -342)"><g clip-path="url(#portrait-reveal)" class="portrait-ascii">{''.join(portrait_body)}</g></g></g></g>{steam_marks}<rect x="44" y="84" width="262" height="2" fill="{MINT}" opacity="0"><set attributeName="opacity" to=".75" begin="0s"/><animate attributeName="y" from="84" to="344" dur="1.15s" calcMode="spline" keySplines=".22 .61 .36 1" fill="freeze"/><set attributeName="opacity" to="0" begin="1.15s"/></rect></g>
 <rect x="329" y="57" width="539" height="222" rx="22" fill="#101a2b" stroke="#42566b"/><g transform="translate(343 67)" clip-path="url(#type)" class="ascii"><g class="phase-a">{line_a}</g><g class="phase-b" opacity="0">{line_b}</g></g>
 <text x="337" y="305" class="body">{escape(trim(cfg['role'], 58))}</text>{skills}
 <rect x="342" y="65" width="6" height="15" fill="{MINT}" opacity="0"><set attributeName="opacity" to="1" begin="0s"/><animate attributeName="x" from="342" to="852" dur="2.5s" calcMode="spline" keySplines=".32 .72 0 1" fill="freeze"/><set attributeName="opacity" to="0" begin="2.5s"/></rect>

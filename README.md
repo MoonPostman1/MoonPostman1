@@ -1,6 +1,6 @@
 <p>
   <a href="https://moonpostman1.github.io/MoonPostman1/"><img src="./assets/lunar-starflight.webp" width="100%" alt="MoonPostman1 月球邮航驾驶舱：飞船绕粉色行星飞行。点击进入深色作品主页。"></a><br>
-  <img src="./assets/pilot-id.svg?v=greeting" width="100%" alt="Hi there, I'm MoonPostman1! 月球邮航员 MoonPostman 的 ASCII 头像与动态呼号，专注产品与交付、LLM 应用、AI Agent 和 RAG。">
+  <img src="./assets/pilot-id.svg?v=sway" width="100%" alt="Hi there, I'm MoonPostman1! 月球邮航员 MoonPostman 的 ASCII 头像与动态呼号，专注产品与交付、LLM 应用、AI Agent 和 RAG。">
 </p>
 
 <p align="right"><a href="https://moonpostman1.github.io/MoonPostman1/">进入深色作品主页 ↗</a></p>
