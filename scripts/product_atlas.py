@@ -57,14 +57,18 @@ def star_card(repo, description):
 '''
 
 
-def sync(root, owner, repositories):
-    readme = root / "README.md"
-    before, content = readme.read_text().split(START)
+def replace_atlas(document, body):
+    before, content = document.read_text().split(START)
     _, after = content.split(END)
+    document.write_text(f'{before}{START}\n{body}\n{END}{after}')
+
+
+def sync(root, owner, repositories):
     repos = [r for r in repositories if not (r["private"] or r["fork"] or r["archived"])
              and (r["id"] in ORIGINALS or r["name"].casefold() not in {owner.casefold(), ".github"})]
     repos.sort(key=lambda r: (r["id"] not in ORIGINALS, r["created_at"], r["id"]))
-    links, cards = [], {}
+    links, site_links, cards = [], [], {}
+    raw_assets = f"https://raw.githubusercontent.com/{owner}/{owner}/main/"
     for repo in repos:
         rid = repo["id"]
         if rid in ORIGINALS:
@@ -75,7 +79,9 @@ def sync(root, owner, repositories):
             path = GENERATED / f"{rid}.svg"
             cards[path] = star_card(repo, description)
             alt = f'{repo["name"]} · {description}。进入仓库。'
-        links.append(f'<a href="{escape(repo["html_url"])}"><img src="./{path.as_posix()}" width="390" alt="{escape(alt)}"></a>')
+        href = escape(repo["html_url"])
+        for prefix, target in (("./", links), (raw_assets, site_links)):
+            target.append(f'<a href="{href}"><img src="{prefix}{path.as_posix()}" width="390" alt="{escape(alt)}"></a>')
     if cards:
         (root / GENERATED).mkdir(parents=True, exist_ok=True)
     for path, svg in cards.items():
@@ -84,7 +90,8 @@ def sync(root, owner, repositories):
         if old.stem.isdigit() and old.relative_to(root) not in cards:
             old.unlink()
     body = '\n'.join(['<p align="center">', *links, '</p>'])
-    readme.write_text(f'{before}{START}\n{body}\n{END}{after}')
+    replace_atlas(root / 'README.md', body)
+    replace_atlas(root / 'docs/index.html', '\n'.join(site_links))
 
 
 if __name__ == "__main__":

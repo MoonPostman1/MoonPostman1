@@ -1,10 +1,9 @@
-<a href="https://moonpostman1.github.io/MoonPostman1/"><img src="./assets/lunar-starflight.webp" width="100%" alt="MoonPostman1 月球邮航驾驶舱：飞船绕粉色行星飞行。点击进入可交互的 3D 驾驶舱。"></a>
-
-<p align="center">
-  <img src="./assets/hello.svg" width="600" alt="Hi there, I'm MoonPostman1!">
+<p>
+  <a href="https://moonpostman1.github.io/MoonPostman1/"><img src="./assets/lunar-starflight.webp" width="100%" alt="MoonPostman1 月球邮航驾驶舱：飞船绕粉色行星飞行。点击进入深色作品主页。"></a><br>
+  <img src="./assets/pilot-id.svg?v=greeting" width="100%" alt="Hi there, I'm MoonPostman1! 月球邮航员 MoonPostman 的 ASCII 头像与动态呼号，专注产品与交付、LLM 应用、AI Agent 和 RAG。">
 </p>
 
-<img src="./assets/pilot-id.svg" width="100%" alt="月球邮航员 MoonPostman 的 ASCII 头像与动态呼号，专注产品与交付、LLM 应用、AI Agent 和 RAG。">
+<p align="right"><a href="https://moonpostman1.github.io/MoonPostman1/">进入深色作品主页 ↗</a></p>
 
 <a id="在做的工作台"></a>
 <h2 align="center">作品聚光灯</h2>

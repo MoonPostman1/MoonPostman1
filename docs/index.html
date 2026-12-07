@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MP / 01 · LUNAR MAIL — 3D Flight Deck + Galaxy (Three.js r186)</title>
+  <title>MoonPostman1 · 月球邮航作品集</title>
   <style>
     :root {
       --bg-outer: #080c17;
@@ -16,20 +16,43 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%; height: 100%;
-      background: radial-gradient(circle at 50% 45%, #11182c 0%, #060912 78%);
-      color: var(--text);
-      font-family: var(--font-mono);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
-      overflow: hidden;
+    html { color-scheme: dark; background: #080c17; }
+    body {
+      color: var(--text); font-family: var(--font-mono); min-height: 100vh;
+      background: radial-gradient(ellipse at 90% 0, #1c152b 0, transparent 42rem), #080c17;
       -webkit-font-smoothing: antialiased;
     }
-
+    main, .site-header, footer { width: min(calc(100% - 48px), 1020px); margin: 0 auto; }
+    a { color: #9fe9e6; text-decoration: none; }
+    a:hover { color: white; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #9fe9e6; outline-offset: 3px; }
+    .site-header, nav, footer { display: flex; align-items: center; gap: 22px; }
+    .site-header { justify-content: space-between; padding: 22px 0; }
+    .brand { color: #eef4fa; font-weight: bold; font-size: 17px; }
+    .brand::before { content: '✦'; margin-right: 9px; color: #82e6e0; }
+    nav, footer { font-size: 14px; }
+    nav a { color: #b4c8d8; }
+    .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    section { scroll-margin-top: 20px; }
+    .portfolio-section { margin-top: clamp(28px,5vw,58px); }
+    h2 { margin-bottom: 18px; padding-bottom: 10px; font: 700 clamp(23px,3vw,32px) system-ui,sans-serif; border-bottom: 1px solid #344253; }
+    .spotlights, .atlas { display: grid; gap: 14px; }
+    .atlas { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .portfolio-section img, .identity img, picture { display: block; width: 100%; height: auto; }
+    .spotlights a, .atlas a { display: block; border-radius: 12px; overflow: hidden; background: #101a2b; }
+    .spotlights a:hover, .atlas a:hover { outline: 1px solid #70c7c5; }
+    footer { justify-content: space-between; border-top: 1px solid #344253; margin-top: 44px; padding: 20px 0 32px; color: #9ab0c4; }
+    #deck-poster { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; z-index: 6; pointer-events: none; }
+    @media (max-width: 640px) {
+      main, .site-header, footer { width: calc(100% - 24px); }
+      nav { gap: 12px; font-size: 12px; }
+      .site-header { gap: 8px; padding: 16px 0; }
+      .brand { font-size: 14px; } .brand::before { margin-right: 5px; }
+      .atlas { grid-template-columns: 1fr; }
+    }
     .deck-shell {
       position: relative;
-      width: min(1220px, 96vw);
+      width: 100%;
       aspect-ratio: 2.72 / 1;
       background: #0a0f1c;
       border-radius: 14px;
@@ -155,10 +178,11 @@
     .c3 { background: var(--slate); }
 
     .controls-hint {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      position: relative; justify-content: flex-end; flex-wrap: wrap; padding: 10px 0 14px;
       font-size: 11.5px; letter-spacing: 0.08em; color: rgba(164, 184, 216, 0.65);
       display: flex; align-items: center; gap: 14px;
     }
+    .controls-hint[hidden] { display: none; }
     .controls-hint button {
       background: rgba(20, 28, 48, 0.72);
       border: 1px solid rgba(142, 214, 227, 0.32);
@@ -167,6 +191,12 @@
       transition: all 0.2s ease;
     }
     .controls-hint button:hover { background: rgba(142, 214, 227, 0.16); }
+    @media (max-width: 640px) {
+      .deck-shell { padding: 6px; min-height: 152px; }
+      .hud-top { margin-bottom: 4px; } .hud-bottom { padding: 4px 4px 0; font-size: 9px; }
+      .controls-hint { font-size: 10px; gap: 8px; }
+      .tag-chip { width: 10px; height: 6px; } .tag-item { gap: 4px; }
+    }
   </style>
 
   <!-- Three.js r186 ES Module Import Map -->
@@ -179,8 +209,14 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
+  <header class="site-header">
+    <a class="brand" href="#top">MoonPostman1</a>
+    <nav aria-label="作品导航"><a href="#spotlight">作品聚光灯</a><a href="#atlas">产品星图</a></nav>
+  </header>
+  <main><h1 class="sr-only">MoonPostman1 的月球邮航作品集</h1>
   <div class="deck-shell">
+    <img id="deck-poster" src="./flight-deck-poster.webp" alt="月球邮航驾驶舱，飞船环绕粉色行星">
     <div class="hud-top">
       <div class="hud-top-left">
         <span>MP / 01</span>
@@ -247,10 +283,50 @@
     </div>
   </div>
 
-  <div class="controls-hint">
-    <span>MOVE FOR STAR REPULSION &amp; 3D PARALLAX · CLICK FOR WARP · DRAG TO INSPECT</span>
-    <button id="btnReset" type="button">RESET VIEW</button>
+  <div class="controls-hint" hidden>
+    <span>拖动旋转视角 · 点击星空加速</span>
+    <button id="btnReset" type="button">重置视角</button>
   </div>
+
+  <section class="identity" aria-label="邮航员档案">
+    <img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/pilot-id.svg?v=greeting" width="900" height="380" alt="Hi there, I'm MoonPostman1! 我做产品与交付，关注 LLM 应用、AI Agent 和 RAG。">
+  </section>
+  <section id="spotlight" class="portfolio-section" aria-labelledby="spotlight-title">
+    <h2 id="spotlight-title">作品聚光灯</h2>
+    <div class="spotlights">
+<a href="https://github.com/MoonPostman1/product-image-studio">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/image-studio-mobile-spotlight-a748c532.svg">
+    <img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/image-studio-spotlight-6ce7e430.svg" width="100%" alt="影像舱｜镜场 · 商品影像工作台。7 种画幅，每次可生成 1 至 4 张商品图。查看项目仓库。">
+  </picture>
+</a>
+<a href="https://github.com/MoonPostman1/ewb-writing-workbench">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/writing-workbench-mobile-spotlight-d4965bfb.svg">
+    <img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/writing-workbench-spotlight-222c7c31.svg" width="100%" alt="编辑舱｜升维写作台。两条写作轨道，可拆解三个写作角度，支持离线成稿。查看项目仓库。">
+  </picture>
+</a>
+<a href="https://github.com/MoonPostman1/ClassBee">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/classbee-mobile-spotlight.svg">
+    <img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/classbee-spotlight.svg" width="100%" alt="学情舱｜ClassBee · 伴学。本地识别学生批改卷，教师核对后可按题查看出错学生和班级知识点分布。查看项目仓库。">
+  </picture>
+</a>
+    </div>
+  </section>
+  <section id="atlas" class="portfolio-section" aria-labelledby="atlas-title">
+    <h2 id="atlas-title">月球邮航 · 产品星图</h2>
+    <div class="atlas">
+<!-- product-atlas:start -->
+<a href="https://github.com/MoonPostman1/product-image-studio"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/atlas-imaging.svg" width="390" alt="α 影像舱 · 镜场。把一张商品照变成一组场景图。进入仓库。"></a>
+<a href="https://github.com/MoonPostman1/ewb-writing-workbench"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/atlas-writing.svg" width="390" alt="β 编辑舱 · 升维写作台。从零散素材到可导出的文章。进入仓库。"></a>
+<a href="https://github.com/MoonPostman1/MoonPostman1"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/atlas-flight-deck.svg" width="390" alt="γ 驾驶舱 · MoonPostman1。3D 飞船驾驶舱与产品星图。进入主页仓库。"></a>
+<a href="https://github.com/MoonPostman1/ClassBee"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/auto/1485425088.svg" width="390" alt="ClassBee · 面向中小学教师的本地学情工作台：按姓名和学号归组批改卷，核对错题后查看学生易错点与班级知识点分布。。进入仓库。"></a>
+<!-- product-atlas:end -->
+    </div>
+  </section>
+  </main>
+  <footer><a href="https://github.com/MoonPostman1">GitHub · MoonPostman1 ↗</a><a href="#top">返回顶部 ↑</a></footer>
 
   <!-- 1. React Bits <Galaxy /> WebGL2 Engine (Exact Shader & Props) -->
   <script>
@@ -1114,10 +1190,12 @@ void main() {
     // Mouse Parallax & Reset
     let mx = 0, my = 0, userDragging = false;
     controls.addEventListener('start', () => { userDragging = true; });
-    window.addEventListener('pointermove', (e) => {
-      mx = (e.clientX / window.innerWidth - 0.5) * 2;
-      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    wrap.addEventListener('pointermove', (e) => {
+      const bounds = wrap.getBoundingClientRect();
+      mx = (e.clientX - bounds.left) / bounds.width * 2 - 1;
+      my = (e.clientY - bounds.top) / bounds.height * 2 - 1;
     });
+    wrap.addEventListener('pointerleave', () => { mx = 0; my = 0; });
     document.getElementById('btnReset').addEventListener('click', () => {
       userDragging = false;
       camera.position.copy(BASE_CAM);
@@ -1170,7 +1248,12 @@ void main() {
       renderer.render(scene, camera);
     }
 
-    renderer.setAnimationLoop(animate);
+    animate();
+    document.getElementById('deck-poster').hidden = true;
+    document.querySelector('.controls-hint').hidden = false;
+    new IntersectionObserver(([entry]) => {
+      renderer.setAnimationLoop(entry.isIntersecting ? animate : null);
+    }).observe(wrap);
 
     window.addEventListener('resize', () => {
       const w = wrap.clientWidth, h = wrap.clientHeight;
