@@ -196,6 +196,28 @@
       <!-- Embedded React Bits <Galaxy /> Background -->
       <div class="galaxy-container" id="galaxyContainer">
         <canvas class="galaxy-canvas" id="galaxyCanvas" aria-hidden="true"></canvas>
+        <svg id="stellar-drift" aria-hidden="true" viewBox="0 0 1000 350" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+          <defs>
+            <linearGradient id="star-tail"><stop stop-color="#e2f9ff" stop-opacity=".94"/><stop offset=".4" stop-color="#b3d8ff" stop-opacity=".52"/><stop offset="1" stop-color="#b3d8ff" stop-opacity="0"/></linearGradient>
+            <radialGradient id="star-halo"><stop stop-color="#f2fbff" stop-opacity=".9"/><stop offset=".25" stop-color="#bde3ff" stop-opacity=".44"/><stop offset="1" stop-color="#9ad6ff" stop-opacity="0"/></radialGradient>
+            <g id="travel-star"><ellipse rx="5" ry="4" fill="url(#star-halo)"/><path d="M0 -1.05 16 0 0 1.05Z" fill="url(#star-tail)"/><circle r="1.4" fill="#f2fbff"/></g>
+            <pattern id="slow-dust" patternUnits="userSpaceOnUse" width="390" height="202" x="0" y="0">
+              <g fill="#c4e4ff">
+                <circle cx="24" cy="12" r="1.2"/><circle cx="114" cy="71" r="1.55"/><circle cx="201" cy="31" r="1.05"/><circle cx="239" cy="152" r="1.1"/><circle cx="349" cy="92" r="1.2"/><circle cx="67" cy="144" r="1.1"/><circle cx="286" cy="181" r="1.6"/><circle cx="166" cy="191" r=".9"/>
+              </g>
+            </pattern>
+            <pattern id="near-dust" patternUnits="userSpaceOnUse" width="580" height="311" x="0" y="0">
+              <use href="#travel-star" transform="translate(55 22) scale(1.2)"/><use href="#travel-star" transform="translate(98 176) scale(.83)"/>
+              <use href="#travel-star" transform="translate(183 88) scale(1.5)"/><use href="#travel-star" transform="translate(271 279)"/>
+              <use href="#travel-star" transform="translate(360 39) scale(.85)"/><use href="#travel-star" transform="translate(428 203) scale(1.35)"/>
+              <use href="#travel-star" transform="translate(536 123) scale(1.1)"/><use href="#travel-star" transform="translate(18 296) scale(.85)"/>
+            </pattern>
+          </defs>
+          <g transform="rotate(-14 500 175)">
+            <rect x="-100" y="-200" width="1200" height="750" fill="url(#slow-dust)" opacity=".86"/>
+            <rect x="-100" y="-200" width="1200" height="750" fill="url(#near-dust)"/>
+          </g>
+        </svg>
       </div>
 
       <!-- Three.js r186 3D Foreground -->
@@ -475,7 +497,7 @@ void main() {
         disableAnimation: false,
         speed: 1.0,
         mouseInteraction: true,
-        glowIntensity: 0.3,
+        glowIntensity: 0.40,
         saturation: 0.0,
         mouseRepulsion: true,
         repulsionStrength: 2,
@@ -1108,6 +1130,9 @@ void main() {
     const shipTargetWorld = new THREE.Vector3();
     const targetCam = new THREE.Vector3();
 
+    const slowDust = document.getElementById('slow-dust');
+    const nearDust = document.getElementById('near-dust');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timer = new THREE.Timer();
     timer.connect(document);
 
@@ -1115,6 +1140,9 @@ void main() {
       timer.update();
       const dt = Math.min(timer.getDelta(), 0.05);
       const elapsed = timer.getElapsed();
+      const driftPhase = motionPreference.matches ? 0 : (elapsed % 20) / 20;
+      slowDust.setAttribute('x', -390 * driftPhase);
+      nearDust.setAttribute('x', -1160 * driftPhase);
       const damp = 1 - Math.exp(-4.0 * dt);
 
       planetMesh.rotation.y = elapsed * (Math.PI * 2 / 20);
