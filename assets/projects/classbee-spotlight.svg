@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="432" viewBox="0 0 1000 432" role="img" aria-labelledby="title desc">
+<title id="title">ClassBee · 伴学 · 项目聚光灯</title><desc id="desc">从一摞批改卷，看清全班卡在哪道题。</desc>
+<defs><radialGradient id="glow" cx="95%" cy="0%" r="105%"><stop stop-color="#18212d"/><stop offset=".8" stop-color="#0d121a"/></radialGradient></defs>
+<style>
+text{font-family:system-ui,'PingFang SC','Microsoft YaHei',sans-serif}
+.body{fill:#c6d0db}.heading{font-weight:800;letter-spacing:-1px}.mono{font-family:Menlo,Consolas,monospace;font-weight:700;letter-spacing:1.2px}.metric{font-family:Arial,sans-serif;font-weight:750}.link{font-weight:650}
+</style>
+<rect width="100%" height="100%" fill="#0B1220"/>
+<rect x="1" y="1" width="998" height="430" rx="17" fill="url(#glow)" stroke="#303c4a" stroke-width="2"/>
+<text x="34" y="51" class="mono" font-size="15" fill="#7ee5cd">// 学情舱  /  CLASSROOM</text>
+<text x="34" y="107" class="heading" font-size="48" fill="#f6f8fb">ClassBee · 伴学<tspan fill="#f299c4">.</tspan></text>
+<text x="34" y="145" class="body" font-size="20">从一摞批改卷，看清全班卡在哪道题。</text>
+<text x="34" y="195" class="mono" font-size="15" fill="#77baff">WHAT</text>
+<text x="139" y="195" class="body" font-size="18">导入空白卷和学生批改卷，</text>
+<text x="139" y="216" class="body" font-size="18">按题查看出错学生和知识点分布。</text>
+<path d="M34 241H582" fill="none" stroke="#2a3543"/>
+<text x="34" y="273" class="mono" font-size="15" fill="#77baff">BUILT</text>
+<text x="139" y="273" class="body" font-size="18">Apple Vision 在本机识别试卷，</text>
+<text x="139" y="294" class="body" font-size="18">按姓名和学号匹配学生。</text>
+<path d="M34 319H582" fill="none" stroke="#2a3543"/>
+<text x="34" y="351" class="mono" font-size="15" fill="#77baff">QUALITY</text>
+<text x="139" y="351" class="body" font-size="18">老师对照原卷核对批改标记，</text>
+<text x="139" y="372" class="body" font-size="18">确认后才计入错题统计。</text>
+<path d="M34 397H582" fill="none" stroke="#2a3543"/>
+<path d="M637 105H968" fill="none" stroke="#2a3543"/>
+<text x="637" y="150" class="metric" font-size="42" fill="#77baff">12</text>
+<text x="637" y="173" class="body" font-size="16">每份卷最多照片数</text>
+<text x="797" y="150" class="metric" font-size="42" fill="#77baff">2</text>
+<text x="797" y="173" class="body" font-size="16">身份核对字段</text>
+<path d="M637 189H968" fill="none" stroke="#2a3543"/>
+<text x="637" y="219" class="mono" font-size="14" fill="#7ee5cd">// STACK</text>
+<g transform="translate(637 231)"><title>Python</title><rect x=".5" y=".5" width="43" height="43" rx="9" fill="#1b2633" stroke="#334052"/><text x="22" y="29" text-anchor="middle" class="mono" font-size="19" fill="#94c2fb">Py</text></g>
+<g transform="translate(690 231)"><title>Swift</title><rect x=".5" y=".5" width="43" height="43" rx="9" fill="#1b2633" stroke="#334052"/><text x="22" y="29" text-anchor="middle" class="mono" font-size="19" fill="#ffb38e">Sw</text></g>
+<g transform="translate(743 231)"><title>SQLite</title><rect x=".5" y=".5" width="43" height="43" rx="9" fill="#1b2633" stroke="#334052"/><text x="22" y="29" text-anchor="middle" class="mono" font-size="19" fill="#87e0d4">DB</text></g>
+<text x="637" y="300" class="body" font-size="16">Python · Swift / Vision · SQLite</text>
+<text x="637" y="336" class="link" font-size="18" fill="#77baff">查看项目仓库 →</text>
+</svg>

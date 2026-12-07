@@ -27,6 +27,15 @@
 </a>
 </p>
 
+<p>
+<a href="https://github.com/MoonPostman1/ClassBee">
+  <picture>
+    <source media="(max-width: 640px)" srcset="./assets/projects/classbee-mobile-spotlight.svg">
+    <img src="./assets/projects/classbee-spotlight.svg" width="100%" alt="学情舱｜ClassBee · 伴学。本地识别学生批改卷，教师核对后可按题查看出错学生和班级知识点分布。查看项目仓库。">
+  </picture>
+</a>
+</p>
+
 <details>
 <summary>项目索引与运行说明</summary>
 
@@ -34,6 +43,7 @@
 | --- | --- |
 | [镜场 · 商品影像工作台](https://github.com/MoonPostman1/product-image-studio#readme) | 本地配置 Dify Chatflow，上传商品照。浏览器压缩原图，Node.js 接收进度，成图可逐张下载。 |
 | [升维写作台](https://github.com/MoonPostman1/ewb-writing-workbench#readme) | 打开本地 HTML 即可写作，也可以接入自己的模型。选题、成稿、精修后可导出或排成公众号版式。 |
+| [ClassBee · 伴学](https://github.com/MoonPostman1/ClassBee#readme) | 在 macOS 运行 `./start.sh --open`，选择示例班和示例卷，体验错题核对与班级学情统计。 |
 
 [浏览我的公开仓库 →](https://github.com/MoonPostman1?tab=repositories)
 
@@ -45,6 +55,7 @@
 <p align="center">
 <a href="https://github.com/MoonPostman1/product-image-studio"><img src="./assets/projects/atlas-imaging.svg" width="390" alt="α 影像舱 · 镜场。把一张商品照变成一组场景图。进入仓库。"></a>
 <a href="https://github.com/MoonPostman1/ewb-writing-workbench"><img src="./assets/projects/atlas-writing.svg" width="390" alt="β 编辑舱 · 升维写作台。从零散素材到可导出的文章。进入仓库。"></a>
+<a href="https://github.com/MoonPostman1/MoonPostman1"><img src="./assets/projects/atlas-flight-deck.svg" width="390" alt="γ 驾驶舱 · MoonPostman1。3D 飞船驾驶舱与产品星图。进入主页仓库。"></a>
 <a href="https://github.com/MoonPostman1/ClassBee"><img src="./assets/projects/auto/1485425088.svg" width="390" alt="ClassBee · 面向中小学教师的本地学情工作台：按姓名和学号归组批改卷，核对错题后查看学生易错点与班级知识点分布。。进入仓库。"></a>
 </p>
 <!-- product-atlas:end -->

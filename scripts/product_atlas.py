@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = Path("assets/projects")
 GENERATED = PROJECTS / "auto"
 START, END = "<!-- product-atlas:start -->", "<!-- product-atlas:end -->"
-# Repository IDs survive renames. Keep the two original, hand-drawn stars.
+# Repository IDs survive renames. Keep the hand-drawn stars for these projects.
 ORIGINALS = {
+    1484575922: ("atlas-flight-deck.svg", "γ 驾驶舱 · MoonPostman1。3D 飞船驾驶舱与产品星图。进入主页仓库。"),
     1480954133: ("atlas-imaging.svg", "α 影像舱 · 镜场。把一张商品照变成一组场景图。进入仓库。"),
     1481012131: ("atlas-writing.svg", "β 编辑舱 · 升维写作台。从零散素材到可导出的文章。进入仓库。"),
 }
@@ -61,7 +62,7 @@ def sync(root, owner, repositories):
     before, content = readme.read_text().split(START)
     _, after = content.split(END)
     repos = [r for r in repositories if not (r["private"] or r["fork"] or r["archived"])
-             and r["name"].casefold() not in {owner.casefold(), ".github"}]
+             and (r["id"] in ORIGINALS or r["name"].casefold() not in {owner.casefold(), ".github"})]
     repos.sort(key=lambda r: (r["id"] not in ORIGINALS, r["created_at"], r["id"]))
     links, cards = [], {}
     for repo in repos:
