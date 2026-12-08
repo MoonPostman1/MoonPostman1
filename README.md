@@ -56,5 +56,6 @@
 <a href="https://github.com/MoonPostman1/ewb-writing-workbench"><img src="./assets/projects/atlas-writing.svg" width="390" alt="β 编辑舱 · 升维写作台。从零散素材到可导出的文章。进入仓库。"></a>
 <a href="https://github.com/MoonPostman1/MoonPostman1"><img src="./assets/projects/atlas-flight-deck.svg" width="390" alt="γ 驾驶舱 · MoonPostman1。3D 飞船驾驶舱与产品星图。进入主页仓库。"></a>
 <a href="https://github.com/MoonPostman1/ClassBee"><img src="./assets/projects/auto/1485425088.svg" width="390" alt="ClassBee · 面向中小学教师的本地学情工作台：按姓名和学号归组批改卷，核对错题后查看学生易错点与班级知识点分布。。进入仓库。"></a>
+<a href="https://github.com/MoonPostman1/Orca-Chino-Skin"><img src="./assets/projects/auto/1488649585.svg" width="390" alt="Orca-Chino-Skin · Orca-智乃皮肤优化：开屏动画、配音、桌宠与奶油雾蓝主题。进入仓库。"></a>
 </p>
 <!-- product-atlas:end -->
