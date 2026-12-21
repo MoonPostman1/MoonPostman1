@@ -20,6 +20,8 @@
 <tr><td><a href="https://github.com/MoonPostman1/Orca-Chino-Skin"><strong>Orca 智乃</strong></a></td><td>为 Orca 加上雪夜咖啡馆开屏、双语语音桌宠和奶油雾蓝配色。</td><td align="center"><img src="./docs/badges/updated-2026-12-08.svg" alt="2026-12-08"></td><td align="center"><a href="https://github.com/MoonPostman1/Orca-Chino-Skin/stargazers"><img src="./docs/badges/stars-0.svg" alt="★ 0"></a></td></tr>
 <tr><td colspan="4"><strong>🪐 个人主页</strong></td></tr>
 <tr><td><a href="https://github.com/MoonPostman1/MoonPostman1"><strong>MoonPostman1</strong></a></td><td>从 3D 飞船驾驶舱进入项目星系。每颗星球对应一个项目，目录自动同步公开仓库。</td><td align="center"><img src="./docs/badges/updated-2026-12-21.svg" alt="2026-12-21"></td><td align="center"><a href="https://github.com/MoonPostman1/MoonPostman1/stargazers"><img src="./docs/badges/stars-0.svg" alt="★ 0"></a></td></tr>
+<tr><td colspan="4"><strong>🚀 更多项目</strong></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/GAUGE"><strong>GAUGE</strong></a></td><td>GAUGE评测台 · 从 PRD 拆解到上线验收，支持多种 Agent、规则与大模型双裁判、业务回查和人工校准。</td><td align="center"><img src="./docs/badges/updated-2026-12-21.svg" alt="2026-12-21"></td><td align="center"><a href="https://github.com/MoonPostman1/GAUGE/stargazers"><img src="./docs/badges/stars-0.svg" alt="★ 0"></a></td></tr>
 </tbody>
 </table>
 <!-- product-atlas:end -->
