@@ -58,5 +58,6 @@
 <a href="https://github.com/MoonPostman1/ClassBee"><img src="./assets/projects/auto/1485425088.svg" width="390" alt="ClassBee · 面向中小学教师的本地学情工作台：按姓名和学号归组批改卷，核对错题后查看学生易错点与班级知识点分布。。进入仓库。"></a>
 <a href="https://github.com/MoonPostman1/Orca-Chino-Skin"><img src="./assets/projects/auto/1488649585.svg" width="390" alt="Orca-Chino-Skin · Orca-智乃皮肤优化：开屏动画、配音、桌宠与奶油雾蓝主题。进入仓库。"></a>
 <a href="https://github.com/MoonPostman1/local-token-dashboard"><img src="./assets/projects/auto/1489775312.svg" width="390" alt="local-token-dashboard · 本地多模型 Token 用量看板，Python 标准库即可运行，支持实时统计与小时、日、周趋势。。进入仓库。"></a>
+<a href="https://github.com/MoonPostman1/HELM"><img src="./assets/projects/auto/1505265563.svg" width="390" alt="HELM · HELM产品经理工作台。进入仓库。"></a>
 </p>
 <!-- product-atlas:end -->
