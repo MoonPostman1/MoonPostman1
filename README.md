@@ -18,10 +18,10 @@
 </p>
 
 <p>
-<a href="https://github.com/MoonPostman1/ewb-writing-workbench">
+<a href="https://github.com/MoonPostman1/HELM">
   <picture>
-    <source media="(max-width: 640px)" srcset="./assets/projects/writing-workbench-mobile-spotlight-d4965bfb.svg">
-    <img src="./assets/projects/writing-workbench-spotlight-222c7c31.svg" width="100%" alt="编辑舱｜升维写作台。两条写作轨道，可拆解三个写作角度，支持离线成稿。查看项目仓库。">
+    <source media="(max-width: 640px)" srcset="./assets/projects/helm-mobile-spotlight.svg">
+    <img src="./assets/projects/helm-spotlight.svg" width="100%" alt="产品舱｜HELM · 产品经理工作台。用 10 种产品方法梳理想法，在讨论、对照和文档三种视图中核对需求，整理验收清单。查看项目仓库。">
   </picture>
 </a>
 </p>
@@ -41,7 +41,7 @@
 | 工作台 | 如何使用 |
 | --- | --- |
 | [镜场 · 商品影像工作台](https://github.com/MoonPostman1/product-image-studio#readme) | 本地配置 Dify Chatflow，上传商品照。浏览器压缩原图，Node.js 接收进度，成图可逐张下载。 |
-| [升维写作台](https://github.com/MoonPostman1/ewb-writing-workbench#readme) | 打开本地 HTML 即可写作，也可以接入自己的模型。选题、成稿、精修后可导出或排成公众号版式。 |
+| [HELM · 产品经理工作台](https://github.com/MoonPostman1/HELM#run) | 在搭载 Apple 芯片的 Mac 上按说明构建，打开 `HELM.app` 并配置自己的模型。从「梳理想法」开始，比较方案、编写需求和验收清单。 |
 | [ClassBee · 伴学](https://github.com/MoonPostman1/ClassBee#readme) | 在 macOS 运行 `./start.sh --open`，选择示例班和示例卷，体验错题核对与班级学情统计。 |
 
 [浏览我的公开仓库 →](https://github.com/MoonPostman1?tab=repositories)
