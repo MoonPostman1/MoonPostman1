@@ -1,102 +1,156 @@
-"""Refresh the product atlas from the account's public repositories."""
+"""Publish the same public projects on the GitHub profile and both Pages views."""
+from datetime import datetime, timedelta, timezone
 from html import escape
 import json
+import os
 from pathlib import Path
-from random import Random
 import subprocess
-import unicodedata
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECTS = Path("assets/projects")
-GENERATED = PROJECTS / "auto"
+CATALOG = {int(k): v for k, v in json.loads(
+    (ROOT / "scripts/projects.json").read_text(encoding="utf-8")).items()}
 START, END = "<!-- product-atlas:start -->", "<!-- product-atlas:end -->"
-# Repository IDs survive renames. Keep the hand-drawn stars for these projects.
-ORIGINALS = {
-    1484575922: ("atlas-flight-deck.svg", "γ 驾驶舱 · MoonPostman1。3D 飞船驾驶舱与产品星图。进入主页仓库。"),
-    1480954133: ("atlas-imaging.svg", "α 影像舱 · 镜场。把一张商品照变成一组场景图。进入仓库。"),
-    1481012131: ("atlas-writing.svg", "β 编辑舱 · 升维写作台。从零散素材到可导出的文章。进入仓库。"),
-}
-PALETTE = ("#79eee2", "#f5a3cd", "#abafff", "#8bcaff", "#f3cc92")
+BADGES = Path("docs/badges")
+PLANETS = ("pearl", "tide", "lilac", "ocean", "dune", "ember", "frost")
+LOCAL = timezone(timedelta(hours=8))
 
 
-def shorten(text, budget):
-    """Limit text width, counting East Asian wide characters as two cells."""
-    widths = [2 if unicodedata.east_asian_width(char) in ("W", "F") else 1 for char in text]
-    if sum(widths) <= budget:
-        return text
-    used = 0
-    for index, width in enumerate(widths):
-        used += width
-        if used > budget - 2:
-            return text[:index].rstrip() + "…"
+def collect(owner, repositories):
+    """Keep stable identities across renames. New products need no manual entry."""
+    public = {r["id"]: r for r in repositories
+              if not (r["private"] or r["fork"] or r["archived"]) and r["name"] != ".github"}
+    ids = [i for i in CATALOG if i in public] + sorted(public.keys() - CATALOG.keys())
+    for rid in ids:
+        repo = public[rid]
+        desc = " ".join((repo.get("description") or "").split())
+        language = repo.get("language") or "未标注"
+        item = CATALOG.get(rid) or {
+            "name": repo["name"],
+            "category": "🚀 更多项目",
+            "type": "公开项目",
+            "planet": PLANETS[(rid % (len(PLANETS) - 1)) + 1],
+            "summary": desc or "查看项目仓库，了解使用方法与最新进展。",
+            "features": [("主要语言", language), ("项目文档", "在仓库中查看最新的功能说明和使用方法。")],
+        }
+        date = datetime.fromisoformat((repo.get("pushed_at") or repo["created_at"]).replace("Z", "+00:00"))
+        yield dict(item, slug=quote(repo["name"], safe=""),
+                   href=f'https://github.com/{quote(owner, safe="")}/{quote(repo["name"], safe="")}',
+                   date=date.astimezone(LOCAL).date().isoformat(), stars=int(repo["stargazers_count"]))
 
 
-def star_card(repo, description):
-    rng = Random(repo["id"])
-    color = rng.choice(PALETTE)
-    points = [(226 + i * 27, rng.randint(27, 78)) for i in range(6)]
-    route = " ".join(f"{x},{y}" for x, y in points)
-    nodes = "".join(f'<circle cx="{x}" cy="{y}" r="2"/>' for x, y in points)
-    dust = "".join(f'<circle cx="{rng.randrange(12,378)}" cy="{rng.randrange(10,128)}" r=".85"/>' for _ in range(35))
-    x, y = points[3]
-    name = escape(repo["name"])
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="390" height="180" viewBox="0 0 390 180" role="img" aria-labelledby="title desc">
-<title id="title">{name}</title><desc id="desc">{escape(description)}</desc>
-<defs><radialGradient id="glow" cx="80%" cy="20%" r="80%"><stop stop-color="{color}" stop-opacity=".19"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient></defs>
-<rect width="390" height="180" fill="#0b1220"/><rect x="1" y="1" width="388" height="178" rx="12" fill="url(#glow)" stroke="#35465a"/>
-<g fill="#c9dcec" opacity=".55">{dust}</g>
-<polyline points="{route}" fill="none" stroke="{color}" stroke-opacity=".7"/><g fill="{color}">{nodes}</g>
-<g transform="translate({x} {y})"><ellipse rx="33" ry="14" transform="rotate(-28)" fill="none" stroke="{color}" stroke-opacity=".26"/><circle r="10" fill="none" stroke="{color}" stroke-opacity=".5"/><path d="M0 -11 2 -2 11 0 2 2 0 11 -2 2 -11 0 -2 -2Z" fill="{color}"/></g>
-<g font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
-<text x="20" y="34" fill="{color}" font-size="14">✦　产品舱</text>
-<text x="20" y="82" fill="#f2f6fa" font-family="monospace" font-size="21" font-weight="700">{escape(shorten(repo["name"], 16))}</text>
-<text x="20" y="115" fill="#c4d0dd" font-family="monospace" font-size="15">{escape(shorten(description, 36))}</text>
-<path d="M20 135H370" stroke="#35465a"/>
-<text x="20" y="161" font-family="monospace" font-size="11" fill="#9facbf" letter-spacing="1.3">LUNAR MAIL / ATLAS</text>
-<text x="369" y="162" text-anchor="end" fill="{color}" font-size="14">进入仓库 ↗</text></g></svg>
+def badge(date=None, stars=None):
+    """Small static SVGs keep visitor requests on GitHub, including zero stars."""
+    if date:
+        label, w, split, color = date, 94, 22, "#277959"
+        icon = ('<path d="M6 6h10v10H6z M6 9h10 M9 4v3 M13 4v3" '
+                'fill="none" stroke="white" stroke-width="1.2" stroke-linejoin="round"/>')
+    else:
+        label, w, split, color = str(stars), 39 + 7 * len(str(stars)), 22, "#1475bc"
+        icon = '<path fill="white" d="M11 3.5l2 4.3 4.8.5-3.5 3.3.9 4.7-4.2-2.2-4.2 2.2.9-4.7-3.5-3.3L9 7.8z"/>'
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" viewBox="0 0 {w} 20">
+<rect width="{w}" height="20" rx="3" fill="#464f59"/><path fill="{color}" d="M{split} 0H{w-3}q3 0 3 3v14q0 3-3 3H{split}z"/>
+{icon}<text x="{(w+split)/2}" y="14" fill="white" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="11">{label}</text>
+</svg>
 '''
 
 
+def directory(projects, prefix):
+    rows = ['<table>', '<thead><tr><th align="left" width="22%">项目</th>'
+            '<th align="left" width="54%">做什么</th><th align="center">最近更新</th>'
+            '<th align="center">Stars</th></tr></thead>', '<tbody>']
+    category = None
+    for p in projects:
+        if category != p["category"]:
+            category = p["category"]
+            rows.append(f'<tr><td colspan="4"><strong>{escape(category)}</strong></td></tr>')
+        stars, date = p["stars"], p["date"]
+        rows.append(f'<tr><td><a href="{p["href"]}"><strong>{escape(p["name"])}</strong></a></td>'
+                    f'<td>{escape(p["summary"])}</td>'
+                    f'<td align="center"><img src="{prefix}/updated-{date}.svg" alt="{date}"></td>'
+                    f'<td align="center"><a href="{p["href"]}/stargazers">'
+                    f'<img src="{prefix}/stars-{stars}.svg" alt="★ {stars}"></a></td></tr>')
+    return "\n".join([*rows, "</tbody>", "</table>"])
+
+
+def orbit(projects):
+    links, panels = [], []
+    for i, p in enumerate(projects):
+        name, slug, art = escape(p["name"]), p["slug"], p["planet"]
+        links.append(f'''<a class="planet {art}" href="#{slug}">
+  <img src="art/{art}.webp" alt="" draggable="false">
+  <span class="label">{name}</span>
+</a>''')
+        facts = "\n".join(f'    <div><dt>{escape(title)}</dt><dd>{escape(text)}</dd></div>'
+                          for title, text in p["features"])
+        panels.append(f'''<article id="{slug}" class="{art}" aria-labelledby="title-{slug}">
+  <p class="overline">{i+1:02d} &nbsp;/&nbsp; {escape(p["type"])}</p>
+  <h2 tabindex="-1" id="title-{slug}">{name}</h2>
+  <p class="summary">{escape(p["summary"])}</p>
+  <dl>
+{facts}
+  </dl>
+  <a class="repo" href="{p["href"]}">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>''')
+    if not links:
+        links.append('<a href="../#atlas">暂无公开项目，返回目录</a>')
+    return "\n".join(['<nav id="worlds" aria-label="项目星球">', *links, '</nav>',
+                      '<section id="details" aria-label="项目功能">', *panels, '</section>'])
+
+
 def replace_atlas(document, body):
-    before, content = document.read_text().split(START)
+    text = document.read_text(encoding="utf-8")
+    before, content = text.split(START)
     _, after = content.split(END)
-    document.write_text(f'{before}{START}\n{body}\n{END}{after}')
+    document.write_text(f'{before}{START}\n{body}\n{END}{after}', encoding="utf-8")
 
 
 def sync(root, owner, repositories):
-    repos = [r for r in repositories if not (r["private"] or r["fork"] or r["archived"])
-             and (r["id"] in ORIGINALS or r["name"].casefold() not in {owner.casefold(), ".github"})]
-    repos.sort(key=lambda r: (r["id"] not in ORIGINALS, r["created_at"], r["id"]))
-    links, site_links, cards = [], [], {}
-    raw_assets = f"https://raw.githubusercontent.com/{owner}/{owner}/main/"
+    projects = list(collect(owner, repositories))
+    badges = root / BADGES
+    badges.mkdir(parents=True, exist_ok=True)
+    rendered = {}
+    for p in projects:
+        rendered[f'updated-{p["date"]}.svg'] = badge(date=p["date"])
+        rendered[f'stars-{p["stars"]}.svg'] = badge(stars=p["stars"])
+    for file, content in rendered.items():
+        (badges / file).write_text(content, encoding="utf-8")
+    for pattern in ("updated-*.svg", "stars-*.svg"):
+        for old in badges.glob(pattern):
+            if old.name not in rendered:
+                old.unlink()
+    replace_atlas(root / "README.md", directory(projects, "./docs/badges"))
+    replace_atlas(root / "docs/index.html", directory(projects, "./badges"))
+    replace_atlas(root / "docs/planets/index.html", orbit(projects))
+
+
+def discover(owner):
+    pages = subprocess.check_output(["gh", "api", "--paginate", "--slurp",
+                                     f"users/{owner}/repos?type=owner&per_page=100"])
+    repos = [repo for page in json.loads(pages) for repo in page]
+    # A scheduled commit must not trigger a new date badge for its own repository.
     for repo in repos:
-        rid = repo["id"]
-        if rid in ORIGINALS:
-            filename, alt = ORIGINALS[rid]
-            path = PROJECTS / filename
-        else:
-            description = " ".join((repo["description"] or "").split()) or repo["language"] or "公开项目"
-            path = GENERATED / f"{rid}.svg"
-            cards[path] = star_card(repo, description)
-            alt = f'{repo["name"]} · {description}。进入仓库。'
-        href = escape(repo["html_url"])
-        for prefix, target in (("./", links), (raw_assets, site_links)):
-            target.append(f'<a href="{href}"><img src="{prefix}{path.as_posix()}" width="390" alt="{escape(alt)}"></a>')
-    if cards:
-        (root / GENERATED).mkdir(parents=True, exist_ok=True)
-    for path, svg in cards.items():
-        (root / path).write_text(svg)
-    for old in (root / GENERATED).glob("*.svg"):
-        if old.stem.isdigit() and old.relative_to(root) not in cards:
-            old.unlink()
-    body = '\n'.join(['<p align="center">', *links, '</p>'])
-    replace_atlas(root / 'README.md', body)
-    replace_atlas(root / 'docs/index.html', '\n'.join(site_links))
+        if repo["name"].casefold() == owner.casefold():
+            repo["pushed_at"] = profile_update(owner) or repo["pushed_at"]
+            break
+    return repos
+
+
+def profile_update(owner):
+    generated = {"Sync lunar product atlas", "Refresh contribution artwork"}
+    page = 1
+    while True:
+        history = json.loads(subprocess.check_output([
+            "gh", "api", f"repos/{owner}/{owner}/commits?per_page=100&page={page}"]))
+        for entry in history:
+            commit = entry["commit"]
+            if commit["message"].partition("\n")[0] not in generated:
+                return commit["committer"]["date"]
+        if len(history) < 100:
+            return None
+        page += 1
 
 
 if __name__ == "__main__":
-    import os
     owner = os.environ["GITHUB_REPOSITORY_OWNER"]
-    pages = subprocess.check_output(["gh", "api", "--paginate", "--slurp",
-                                     f"users/{owner}/repos?type=owner&per_page=100"])
-    sync(ROOT, owner, [repo for page in json.loads(pages) for repo in page])
+    sync(ROOT, owner, discover(owner))

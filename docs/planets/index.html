@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <title>我的星球 · MoonPostman1</title>
+  <meta name="description" content="穿过月球邮航的星环，点击一颗星球，查看 MoonPostman1 的项目功能和仓库。">
+  <link rel="icon" href="art/mail.svg" type="image/svg+xml">
+  <link rel="preload" href="art/pearl.webp" as="image">
+  <link rel="stylesheet" href="orbit.css">
+  <script src="space.js" defer></script>
+  <script src="orbit.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="../" aria-label="MoonPostman1 · 返回月球邮航主页"><img src="art/mail.svg" width="42" height="42" alt="">MoonPostman1</a>
+    <nav aria-label="导航">
+      <button type="button" id="replay" aria-label="重播穿越" title="重播穿越">
+        <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.2 6.4M4 5v6h6"/></svg>
+        <span>重播穿越</span>
+      </button>
+      <a href="../#atlas" aria-label="项目目录" title="项目目录">
+        <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>项目目录
+      </a>
+      <a href="https://github.com/MoonPostman1" class="github" aria-label="GitHub 个人主页" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.61.24 2.79.12 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="overline">Lunar Mail <span id="count"></span></p>
+      <h1>我的星球</h1>
+      <p class="hint">点击星球，查看项目功能</p>
+    </div>
+    <button type="button" id="back"><span aria-hidden="true">←</span> 返回星系</button>
+    <nav id="steps" aria-label="切换星球">
+      <button id="previous" type="button" aria-label="上一个项目">←</button>
+      <output aria-live="polite"></output>
+      <button id="next" type="button" aria-label="下一个项目">→</button>
+    </nav>
+    <button id="skip" type="button">跳过穿越 <span aria-hidden="true">→</span></button>
+    <button id="motion" type="button" aria-label="暂停动效" title="暂停动效">
+      <svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+    </button>
+<!-- product-atlas:start -->
+<nav id="worlds" aria-label="项目星球">
+<a class="planet tide" href="#product-image-studio">
+  <img src="art/tide.webp" alt="" draggable="false">
+  <span class="label">镜场</span>
+</a>
+<a class="planet lilac" href="#ewb-writing-workbench">
+  <img src="art/lilac.webp" alt="" draggable="false">
+  <span class="label">升维写作台</span>
+</a>
+<a class="planet ocean" href="#HELM">
+  <img src="art/ocean.webp" alt="" draggable="false">
+  <span class="label">HELM</span>
+</a>
+<a class="planet dune" href="#ClassBee">
+  <img src="art/dune.webp" alt="" draggable="false">
+  <span class="label">ClassBee</span>
+</a>
+<a class="planet ember" href="#local-token-dashboard">
+  <img src="art/ember.webp" alt="" draggable="false">
+  <span class="label">Token 用量看板</span>
+</a>
+<a class="planet frost" href="#Orca-Chino-Skin">
+  <img src="art/frost.webp" alt="" draggable="false">
+  <span class="label">Orca 智乃</span>
+</a>
+<a class="planet pearl" href="#MoonPostman1">
+  <img src="art/pearl.webp" alt="" draggable="false">
+  <span class="label">MoonPostman1</span>
+</a>
+</nav>
+<section id="details" aria-label="项目功能">
+<article id="product-image-studio" class="tide" aria-labelledby="title-product-image-studio">
+  <p class="overline">01 &nbsp;/&nbsp; 商品影像工作台</p>
+  <h2 tabindex="-1" id="title-product-image-studio">镜场</h2>
+  <p class="summary">上传一张商品照，选择画幅和场景，生成静物图或使用场景图，逐张预览和下载。</p>
+  <dl>
+    <div><dt>准备照片</dt><dd>浏览器先压缩原图，再按商品的展示场景和画幅发起生成。</dd></div>
+    <div><dt>生成场景</dt><dd>支持 7 种画幅，每次出图 1 至 4 张，生成时可查看 Dify 当前节点和用时。</dd></div>
+    <div><dt>挑选成片</dt><dd>逐张预览静物图和使用场景图，核对实际像素尺寸，下载需要的版本。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/product-image-studio">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="ewb-writing-workbench" class="lilac" aria-labelledby="title-ewb-writing-workbench">
+  <p class="overline">02 &nbsp;/&nbsp; 双轨写作工作台</p>
+  <h2 tabindex="-1" id="title-ewb-writing-workbench">升维写作台</h2>
+  <p class="summary">把零散素材写成 AI 时事文章或个人随笔。支持离线写作、逐段精修和 Markdown 导出。</p>
+  <dl>
+    <div><dt>选择文体</dt><dd>在 AI 时事和个人随笔两条轨道间切换，输入选题和参考材料。</dd></div>
+    <div><dt>拆解角度</dt><dd>在画布上比较候选角度，选好切入点再起草，也可以直接成稿。</dd></div>
+    <div><dt>修订导出</dt><dd>逐段修改，从历史记录找回文章，最后导出为 Markdown。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/ewb-writing-workbench">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="HELM" class="ocean" aria-labelledby="title-HELM">
+  <p class="overline">03 &nbsp;/&nbsp; 产品经理工作台</p>
+  <h2 tabindex="-1" id="title-HELM">HELM</h2>
+  <p class="summary">把一句想法整理成可验收的需求。和 AI 比较方案、记录决策，输出需求文档和验收清单。</p>
+  <dl>
+    <div><dt>梳理想法</dt><dd>把背景和问题放进同一项目，借助 10 种产品方法逐步厘清需求。</dd></div>
+    <div><dt>比较方案</dt><dd>在讨论、对照、文档三种视图之间切换，记录选择了什么及其原因。</dd></div>
+    <div><dt>审阅交付</dt><dd>对照原文逐项采纳、修改或放弃 AI 建议，再把定稿和验收清单交给团队。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/HELM">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="ClassBee" class="dune" aria-labelledby="title-ClassBee">
+  <p class="overline">04 &nbsp;/&nbsp; 伴学 · 本地学情工作台</p>
+  <h2 tabindex="-1" id="title-ClassBee">ClassBee</h2>
+  <p class="summary">教师导入批改卷，核对错题后，按学生、题目和知识点查看全班的易错点。</p>
+  <dl>
+    <div><dt>归组试卷</dt><dd>导入班级名单、空白卷和批改卷，在本机按姓名和学号匹配学生。</dd></div>
+    <div><dt>核对错题</dt><dd>对照原卷检查识别出的批改标记，教师确认后再计入统计。</dd></div>
+    <div><dt>查看学情</dt><dd>按题查看出错学生，按知识点统计人数，或回看单个学生的历次记录。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/ClassBee">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="local-token-dashboard" class="ember" aria-labelledby="title-local-token-dashboard">
+  <p class="overline">05 &nbsp;/&nbsp; 本地模型用量统计</p>
+  <h2 tabindex="-1" id="title-local-token-dashboard">Token 用量看板</h2>
+  <p class="summary">汇总多个客户端的模型用量，区分输入、缓存和输出，按小时、天或周查看变化。</p>
+  <dl>
+    <div><dt>汇总记录</dt><dd>读取本机的使用记录，合并不同客户端中同名模型的用量。</dd></div>
+    <div><dt>实时统计</dt><dd>每 3 秒刷新一次输入、缓存读取、输出与总量，支持按来源筛选。</dd></div>
+    <div><dt>对比趋势</dt><dd>按小时、天或周查看曲线，找出用量集中的时段和模型。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/local-token-dashboard">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="Orca-Chino-Skin" class="frost" aria-labelledby="title-Orca-Chino-Skin">
+  <p class="overline">06 &nbsp;/&nbsp; Orca 主题助手</p>
+  <h2 tabindex="-1" id="title-Orca-Chino-Skin">Orca 智乃</h2>
+  <p class="summary">为 Orca 加上雪夜咖啡馆开屏、双语语音桌宠和奶油雾蓝配色。</p>
+  <dl>
+    <div><dt>开屏动画</dt><dd>在 Mac 上打开 Orca，播放带风铃与双语字幕的雪夜咖啡馆动画。</dd></div>
+    <div><dt>桌面陪伴</dt><dd>在桌宠和柔和水印间切换，拖动角色调整位置，点击互动听语音。</dd></div>
+    <div><dt>界面配色</dt><dd>独立的奶油雾蓝插件为应用界面和终端提供配套浅色主题。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/Orca-Chino-Skin">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="MoonPostman1" class="pearl" aria-labelledby="title-MoonPostman1">
+  <p class="overline">07 &nbsp;/&nbsp; 月球邮航 · 个人作品集</p>
+  <h2 tabindex="-1" id="title-MoonPostman1">MoonPostman1</h2>
+  <p class="summary">从 3D 飞船驾驶舱进入项目星系。每颗星球对应一个项目，目录自动同步公开仓库。</p>
+  <dl>
+    <div><dt>飞船驾驶舱</dt><dd>在深色作品主页拖动视角，观看飞船沿轨道飞过粉色行星。</dd></div>
+    <div><dt>项目星系</dt><dd>穿过星环，选择星球查看它代表的项目，前后切换浏览其他作品。</dd></div>
+    <div><dt>自动同步</dt><dd>GitHub Actions 每小时检查公开仓库，同步项目目录和星球。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/MoonPostman1">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+</section>
+<!-- product-atlas:end -->
+  </main>
+</body>
+</html>

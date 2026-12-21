@@ -36,11 +36,29 @@
     section { scroll-margin-top: 20px; }
     .portfolio-section { margin-top: clamp(28px,5vw,58px); }
     h2 { margin-bottom: 18px; padding-bottom: 10px; font: 700 clamp(23px,3vw,32px) system-ui,sans-serif; border-bottom: 1px solid #344253; }
-    .spotlights, .atlas { display: grid; gap: 14px; }
-    .atlas { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .portfolio-section img, .identity img, picture { display: block; width: 100%; height: auto; }
-    .spotlights a, .atlas a { display: block; border-radius: 12px; overflow: hidden; background: #101a2b; }
-    .spotlights a:hover, .atlas a:hover { outline: 1px solid #70c7c5; }
+    .identity img, .gate img { display: block; width: 100%; height: auto; }
+    .gate { display: block; margin-top: 14px; border-radius: 14px; overflow: hidden; }
+    .gate img { transition: filter .2s; }
+    .gate:hover img { filter: brightness(1.15); }
+    .directory { margin-top: 20px; font: 15px/1.65 system-ui,sans-serif; }
+    table { border-collapse: collapse; width: 100%; color: #c4d2e5; }
+    th, td { border: 1px solid #273248; padding: 13px 15px; }
+    th { text-align:left; background:#121b2d; color:#eff5ff; }
+    td[colspan] { background: #0f1728; padding-block: 8px; color:#ecf2ff; }
+    tr:nth-child(even) td:not([colspan]) { background: #0e1422; }
+    table a:hover { text-decoration: underline; }
+    table img { vertical-align: middle; }
+    th:nth-child(n+3), td:nth-child(n+3) { text-align:center; white-space:nowrap; }
+    @media (max-width: 680px) {
+      .directory { font-size: 14px; }
+      table, tbody, tr { display:block; }
+      thead { position:absolute; clip-path:inset(50%); }
+      tr { display:grid; grid-template-columns:1fr auto auto; padding:12px 4px; gap:5px 12px; }
+      td { border:none; padding:0; align-self:center; }
+      td:nth-child(2) { grid-column:1/-1; grid-row:2; }
+      td[colspan] { grid-column:1/-1; padding-inline:10px; }
+      tr:nth-child(even) td:not([colspan]) { background:transparent; }
+    }
     footer { justify-content: space-between; border-top: 1px solid #344253; margin-top: 44px; padding: 20px 0 32px; color: #9ab0c4; }
     #deck-poster { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; z-index: 6; pointer-events: none; }
     @media (max-width: 640px) {
@@ -48,7 +66,7 @@
       nav { gap: 12px; font-size: 12px; }
       .site-header { gap: 8px; padding: 16px 0; }
       .brand { font-size: 14px; } .brand::before { margin-right: 5px; }
-      .atlas { grid-template-columns: 1fr; }
+
     }
     .deck-shell {
       position: relative;
@@ -212,7 +230,7 @@
 <body id="top">
   <header class="site-header">
     <a class="brand" href="#top">MoonPostman1</a>
-    <nav aria-label="作品导航"><a href="#spotlight">作品聚光灯</a><a href="#atlas">产品星图</a></nav>
+    <nav aria-label="作品导航"><a href="./planets/">我的星球</a><a href="#atlas">项目目录</a></nav>
   </header>
   <main><h1 class="sr-only">MoonPostman1 的月球邮航作品集</h1>
   <div class="deck-shell">
@@ -291,42 +309,26 @@
   <section class="identity" aria-label="邮航员档案">
     <img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/pilot-id.svg?v=sway" width="900" height="380" alt="Hi there, I'm MoonPostman1! 我做产品与交付，关注 LLM 应用、AI Agent 和 RAG。">
   </section>
-  <section id="spotlight" class="portfolio-section" aria-labelledby="spotlight-title">
-    <h2 id="spotlight-title">作品聚光灯</h2>
-    <div class="spotlights">
-<a href="https://github.com/MoonPostman1/product-image-studio">
-  <picture>
-    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/image-studio-mobile-spotlight-a748c532.svg">
-    <img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/image-studio-spotlight-6ce7e430.svg" width="100%" alt="影像舱｜镜场 · 商品影像工作台。7 种画幅，每次可生成 1 至 4 张商品图。查看项目仓库。">
-  </picture>
-</a>
-<a href="https://github.com/MoonPostman1/HELM">
-  <picture>
-    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/helm-mobile-spotlight.svg">
-    <img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/helm-spotlight.svg" width="100%" alt="产品舱｜HELM · 产品经理工作台。用 10 种产品方法梳理想法，在讨论、对照和文档三种视图中核对需求，整理验收清单。查看项目仓库。">
-  </picture>
-</a>
-<a href="https://github.com/MoonPostman1/ClassBee">
-  <picture>
-    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/classbee-mobile-spotlight.svg">
-    <img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/classbee-spotlight.svg" width="100%" alt="学情舱｜ClassBee · 伴学。本地识别学生批改卷，教师核对后可按题查看出错学生和班级知识点分布。查看项目仓库。">
-  </picture>
-</a>
-    </div>
-  </section>
-  <section id="atlas" class="portfolio-section" aria-labelledby="atlas-title">
-    <h2 id="atlas-title">月球邮航 · 产品星图</h2>
-    <div class="atlas">
+  <a class="gate" id="spotlight" href="./planets/"><img src="./planet-gate.webp" alt="点击进入我的星球"></a>
+  <section id="atlas" class="directory" aria-label="项目目录">
 <!-- product-atlas:start -->
-<a href="https://github.com/MoonPostman1/product-image-studio"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/atlas-imaging.svg" width="390" alt="α 影像舱 · 镜场。把一张商品照变成一组场景图。进入仓库。"></a>
-<a href="https://github.com/MoonPostman1/ewb-writing-workbench"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/atlas-writing.svg" width="390" alt="β 编辑舱 · 升维写作台。从零散素材到可导出的文章。进入仓库。"></a>
-<a href="https://github.com/MoonPostman1/MoonPostman1"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/atlas-flight-deck.svg" width="390" alt="γ 驾驶舱 · MoonPostman1。3D 飞船驾驶舱与产品星图。进入主页仓库。"></a>
-<a href="https://github.com/MoonPostman1/ClassBee"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/auto/1485425088.svg" width="390" alt="ClassBee · 面向中小学教师的本地学情工作台：按姓名和学号归组批改卷，核对错题后查看学生易错点与班级知识点分布。。进入仓库。"></a>
-<a href="https://github.com/MoonPostman1/Orca-Chino-Skin"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/auto/1488649585.svg" width="390" alt="Orca-Chino-Skin · Orca-智乃皮肤优化：开屏动画、配音、桌宠与奶油雾蓝主题。进入仓库。"></a>
-<a href="https://github.com/MoonPostman1/local-token-dashboard"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/auto/1489775312.svg" width="390" alt="local-token-dashboard · 本地多模型 Token 用量看板，Python 标准库即可运行，支持实时统计与小时、日、周趋势。。进入仓库。"></a>
-<a href="https://github.com/MoonPostman1/HELM"><img src="https://raw.githubusercontent.com/MoonPostman1/MoonPostman1/main/assets/projects/auto/1505265563.svg" width="390" alt="HELM · HELM产品经理工作台。进入仓库。"></a>
+<table>
+<thead><tr><th align="left" width="22%">项目</th><th align="left" width="54%">做什么</th><th align="center">最近更新</th><th align="center">Stars</th></tr></thead>
+<tbody>
+<tr><td colspan="4"><strong>🎨 影像与写作</strong></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/product-image-studio"><strong>镜场</strong></a></td><td>上传一张商品照，选择画幅和场景，生成静物图或使用场景图，逐张预览和下载。</td><td align="center"><img src="./badges/updated-2026-12-02.svg" alt="2026-12-02"></td><td align="center"><a href="https://github.com/MoonPostman1/product-image-studio/stargazers"><img src="./badges/stars-0.svg" alt="★ 0"></a></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/ewb-writing-workbench"><strong>升维写作台</strong></a></td><td>把零散素材写成 AI 时事文章或个人随笔。支持离线写作、逐段精修和 Markdown 导出。</td><td align="center"><img src="./badges/updated-2026-12-03.svg" alt="2026-12-03"></td><td align="center"><a href="https://github.com/MoonPostman1/ewb-writing-workbench/stargazers"><img src="./badges/stars-0.svg" alt="★ 0"></a></td></tr>
+<tr><td colspan="4"><strong>🧭 产品与教学</strong></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/HELM"><strong>HELM</strong></a></td><td>把一句想法整理成可验收的需求。和 AI 比较方案、记录决策，输出需求文档和验收清单。</td><td align="center"><img src="./badges/updated-2026-12-21.svg" alt="2026-12-21"></td><td align="center"><a href="https://github.com/MoonPostman1/HELM/stargazers"><img src="./badges/stars-0.svg" alt="★ 0"></a></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/ClassBee"><strong>ClassBee</strong></a></td><td>教师导入批改卷，核对错题后，按学生、题目和知识点查看全班的易错点。</td><td align="center"><img src="./badges/updated-2026-12-06.svg" alt="2026-12-06"></td><td align="center"><a href="https://github.com/MoonPostman1/ClassBee/stargazers"><img src="./badges/stars-1.svg" alt="★ 1"></a></td></tr>
+<tr><td colspan="4"><strong>🛠️ 桌面工具</strong></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/local-token-dashboard"><strong>Token 用量看板</strong></a></td><td>汇总多个客户端的模型用量，区分输入、缓存和输出，按小时、天或周查看变化。</td><td align="center"><img src="./badges/updated-2026-12-09.svg" alt="2026-12-09"></td><td align="center"><a href="https://github.com/MoonPostman1/local-token-dashboard/stargazers"><img src="./badges/stars-0.svg" alt="★ 0"></a></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/Orca-Chino-Skin"><strong>Orca 智乃</strong></a></td><td>为 Orca 加上雪夜咖啡馆开屏、双语语音桌宠和奶油雾蓝配色。</td><td align="center"><img src="./badges/updated-2026-12-08.svg" alt="2026-12-08"></td><td align="center"><a href="https://github.com/MoonPostman1/Orca-Chino-Skin/stargazers"><img src="./badges/stars-0.svg" alt="★ 0"></a></td></tr>
+<tr><td colspan="4"><strong>🪐 个人主页</strong></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/MoonPostman1"><strong>MoonPostman1</strong></a></td><td>从 3D 飞船驾驶舱进入项目星系。每颗星球对应一个项目，目录自动同步公开仓库。</td><td align="center"><img src="./badges/updated-2026-12-21.svg" alt="2026-12-21"></td><td align="center"><a href="https://github.com/MoonPostman1/MoonPostman1/stargazers"><img src="./badges/stars-0.svg" alt="★ 0"></a></td></tr>
+</tbody>
+</table>
 <!-- product-atlas:end -->
-    </div>
   </section>
   </main>
   <footer><a href="https://github.com/MoonPostman1">GitHub · MoonPostman1 ↗</a><a href="#top">返回顶部 ↑</a></footer>
