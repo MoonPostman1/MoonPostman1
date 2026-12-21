@@ -105,6 +105,12 @@ html.active, .active body { height:100%; overflow:hidden; }
 }
 .active .planet img { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); transition:transform .5s var(--ease); }
 .label { font-weight:560; letter-spacing:.02em; }
+.globe, .globe canvas, .globe::after {
+  position:absolute; inset:0; width:100%; height:100%; border-radius:50%; pointer-events:none;
+}
+.globe { transition:transform .5s var(--ease); }
+.globe::after { content:""; background:var(--light) center/100% 100% no-repeat; }
+body:not(.focused,.flying) .planet:is(:focus-visible,:hover) .globe { transform:scale(1.11); }
 .active body:not(.focused,.flying) .planet img { pointer-events:auto; }
 .active .label {
   position:absolute; width:max-content; max-width:min(25vw,230px); top:calc(100% + clamp(10px,1.7vh,19px)); left:50%;

@@ -5,6 +5,7 @@
   if (!planets.length || !window.HTMLCanvasElement || !$('space').getContext('2d')) return;
 
   const space = new Space($('space'));
+  const globes = new WeakMap();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width:740px), (max-aspect-ratio:9/10)');
   const landscape = matchMedia('(max-height:560px) and (orientation:landscape)');
@@ -57,7 +58,11 @@
       const d = Math.round(Math.max(short?33:46,u*ratio));
       el.style.setProperty('--d',d+'px');
       el.style.zIndex = i===0?'2':'1';
-      return { el, x, y, d, i, id:planets.indexOf(el) };
+      if (typeof Globe === 'function' && !globes.has(el) && !paused) {
+        const art = Object.keys(rotationAxes).find(key=>el.classList.contains(key));
+        if (art) globes.set(el,new Globe(el,art,requestFrame));
+      }
+      return { el, x, y, d, i, id:planets.indexOf(el), globe:globes.get(el) };
     });
     const ringed = target >= 0 && planets[target].matches('.pearl,.lilac');
     const spaceAbove = selected >= 0 ? $('details').offsetTop - top
@@ -66,7 +71,13 @@
       ? {x:w*.5, y:top+spaceAbove*.5, d:Math.min(w*.47,spaceAbove*.82)}
       : {x:w*(short ? .22 : .255), y:h*.478,
          d:Math.min(h*.59, w*(ringed ? (short ? .21 : .25) : .336))};
-    planets.forEach((el,i)=>{el.hidden=Math.floor(i/pageSize)!==page;});
+    planets.forEach((el,i)=>{
+      el.hidden=Math.floor(i/pageSize)!==page;
+      if (el.hidden && globes.has(el)) {
+        globes.get(el).layer?.remove();
+        globes.delete(el);
+      }
+    });
     requestFrame();
   }
 
@@ -107,10 +118,11 @@
     if(immediate) focus=end;
     anim=focus===end ? null : {start:performance.now(), from:focus, to:end};
     if(id>=0) {
-      if(old>=0 && !immediate) planets[id].querySelector('img').animate(
-        [{opacity:0},{opacity:1}],
-        {duration:420,easing:'ease-out'}
-      );
+      if(old>=0 && !immediate) {
+        for (const layer of planets[id].querySelectorAll('img,.globe')) {
+          layer.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
+        }
+      }
       $('details').scrollTop=0;
       panels[id].querySelector('h2').focus({preventScroll:true});
       if(!immediate) panels[id].animate([
@@ -173,9 +185,9 @@
   function tick(now) {
     frameId=0;
     const dt=Math.min(60, Math.max(0,now-previousTime));
-    if(flight===1 && !anim && !paused && dt<30) { requestFrame(); return; }
+    if(flight===1 && !anim && !paused && dt<15) { requestFrame(); return; }
     previousTime=now;
-    if (!paused||flight<1) clock+=dt*.001;
+    if (!paused) clock+=dt*.001;
     if(flight<1) {
       // Start only once the tab is visible. Resume in place after a tab switch.
       if (began===null) began=now-3200*flight;
@@ -203,7 +215,7 @@
         space.trace(path, clock*(.008+i*.003)+.21+i*.364, appear*(.30-i*.047)*(1-focus));
       });
     }
-    for(const {el,x,y,d,i,id} of places) {
+    for(const {el,x,y,d,i,id,globe} of places) {
       const chosen=target===id;
       const drift=Math.sin(clock*.62+i*1.8)*(i===0?2:3);
       const depth=.055+.945*flyIn;
@@ -214,7 +226,13 @@
       const top=chosen?mix(ty,destination.y,focus):ty;
       const scale=chosen?mix(depth,destination.d/d,focus):depth+focus*.52;
       el.style.transform='translate3d('+left+'px,'+top+'px,0) translate(-50%,-50%) scale('+scale+')';
-      el.style.opacity=appear*(chosen?1:clamp(1-focus*2.5));
+      const opacity=appear*(chosen?1:clamp(1-focus*2.5));
+      el.style.opacity=opacity;
+      if (globe && opacity>.01) {
+        const large=chosen && (selected>=0 || focus>.01);
+        const pixels=(large ? destination.d : d)*Math.min(2,devicePixelRatio||1);
+        globe.draw(clock, Math.min(large ? 640 : 352,Math.ceil(pixels/32)*32));
+      }
     }
     if (!paused || flight<1 || anim) requestFrame();
   }
@@ -229,7 +247,7 @@
   $('back').onclick=back;
   $('skip').onclick=skip;
   $('replay').onclick=play;
-  $('motion').onclick=()=>{paused=!paused;controls();requestFrame();};
+  $('motion').onclick=()=>{paused=!paused;controls();layout();};
   $('next').onclick=()=>step(1);
   $('previous').onclick=()=>step(-1);
   window.addEventListener('popstate',()=>show(current()));
@@ -264,7 +282,7 @@
   reduced.addEventListener('change',()=>{
     paused=reduced.matches;
     if(paused) skip();
-    controls(); requestFrame();
+    controls(); layout();
   });
   $('count').textContent=digits(count)+(count===1?' PROJECT':' PROJECTS');
   document.documentElement.classList.add('active');
