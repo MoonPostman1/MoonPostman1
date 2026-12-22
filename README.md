@@ -22,6 +22,7 @@
 <tr><td><a href="https://github.com/MoonPostman1/MoonPostman1"><strong>MoonPostman1</strong></a></td><td>从 3D 飞船驾驶舱进入项目星系。每颗星球对应一个项目，目录自动同步公开仓库。</td><td align="center"><img src="./docs/badges/updated-2026-12-21.svg" alt="2026-12-21"></td><td align="center"><a href="https://github.com/MoonPostman1/MoonPostman1/stargazers"><img src="./docs/badges/stars-3.svg" alt="★ 3"></a></td></tr>
 <tr><td colspan="4"><strong>🚀 更多项目</strong></td></tr>
 <tr><td><a href="https://github.com/MoonPostman1/GAUGE"><strong>GAUGE</strong></a></td><td>GAUGE评测台 · 从 PRD 拆解到上线验收，支持多种 Agent、规则与大模型双裁判、业务回查和人工校准。</td><td align="center"><img src="./docs/badges/updated-2026-12-21.svg" alt="2026-12-21"></td><td align="center"><a href="https://github.com/MoonPostman1/GAUGE/stargazers"><img src="./docs/badges/stars-3.svg" alt="★ 3"></a></td></tr>
+<tr><td><a href="https://github.com/MoonPostman1/longxianao-phone-to-mac"><strong>longxianao-phone-to-mac</strong></a></td><td>龙虾脑手机操纵电脑小插件 · 手机浏览器确认指令，Mac 播放电影、加入或创建腾讯会议，结果回传手机。局域网连接，Ollama 本机识别。</td><td align="center"><img src="./docs/badges/updated-2026-12-23.svg" alt="2026-12-23"></td><td align="center"><a href="https://github.com/MoonPostman1/longxianao-phone-to-mac/stargazers"><img src="./docs/badges/stars-0.svg" alt="★ 0"></a></td></tr>
 </tbody>
 </table>
 <!-- product-atlas:end -->
