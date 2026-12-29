@@ -28,3 +28,15 @@
 </tbody>
 </table>
 <!-- product-atlas:end -->
+
+<!-- moon-mail:start -->
+<h2>🌙 月球来信 · 月亮小邮的碎碎念</h2>
+<table>
+<thead><tr><th align="left" width="80%">文章</th><th align="center" width="20%">发布日期</th></tr></thead>
+<tbody>
+<tr><td><a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484131&amp;idx=1&amp;sn=68dfd29db46db4019c3de6a71b31f850&amp;chksm=f591e8a1484d51cb25aa3e2081f4d2e81e44bb1be0200f4ea1d876f3266321d41b47a60c6791">为了换曲风下载点点：拆解小红书AI推流新解法</a></td><td align="center">2026-12-28</td></tr>
+<tr><td><a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484119&amp;idx=1&amp;sn=42f2ee6097e1703c1e093d2a61f22e0b&amp;chksm=f554d98b6fe34401a2fd86f17bcecdf24c487d9c07988bcd2a48077300a10ffc808bedb2fd03">复盘QClaw退场：AI产品立项避坑的四条决策线</a></td><td align="center">2026-12-27</td></tr>
+<tr><td><a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484106&amp;idx=1&amp;sn=d08d19c9f9243f2e082d3e3340115f8d&amp;chksm=f5714bcd219e23d693c4485962476cb12dd5e18b0496848bb684b7bf1ed0d2ad41a2d4b0feef">别被“全球第一”带偏：拆透Claude 5.6的真实账本，和一份2027企业选型矩阵</a></td><td align="center">2026-12-22</td></tr>
+</tbody>
+</table>
+<!-- moon-mail:end -->
