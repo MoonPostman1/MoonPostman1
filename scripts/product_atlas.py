@@ -109,6 +109,10 @@ def sync(root, owner, repositories):
     projects = list(collect(owner, repositories))
     badges = root / BADGES
     badges.mkdir(parents=True, exist_ok=True)
+    # Publish the generated pilot badge with the rest of the Pages assets.
+    pilot = root / "assets/pilot-id.svg"
+    if pilot.is_file():
+        (badges / "pilot-id.svg").write_bytes(pilot.read_bytes())
     rendered = {}
     for p in projects:
         rendered[f'updated-{p["date"]}.svg'] = badge(date=p["date"])
