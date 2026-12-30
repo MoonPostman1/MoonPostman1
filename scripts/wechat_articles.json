@@ -13,5 +13,95 @@
     "title": "别被“全球第一”带偏：拆透Claude 5.6的真实账本，和一份2027企业选型矩阵",
     "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247484106&idx=1&sn=d08d19c9f9243f2e082d3e3340115f8d&chksm=f5714bcd219e23d693c4485962476cb12dd5e18b0496848bb684b7bf1ed0d2ad41a2d4b0feef",
     "date": "2026-12-22"
+  },
+  {
+    "title": "30B单卡跑出DeepSWE 74%：从Muse Glimmer 1.5看ToB私有化模型怎么选",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247484096&idx=1&sn=0259adf4f40ce0d9d43413618dfc3a6b&chksm=f51f12cef42a1125c29cb2529a005d33f3def5408de7482134f964a5dde5ccf2d778750a2644",
+    "date": "2026-12-19"
+  },
+  {
+    "title": "实测Gemini Helium，换个入口，多找到一份终稿",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247484088&idx=1&sn=06e9388c0e6a4c01fc1ab863f3a43572&chksm=f56b75155f3dfd141a03d524236af5b2a6a15a494135cf904d5704dcc0ee36680904b5a46777",
+    "date": "2026-12-19"
+  },
+  {
+    "title": "同一晚发布两款Agent：OpenAI接管屏幕，Google接管后台，谁在定义2027年工作流？",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247484047&idx=1&sn=b2c70ef2f6e1053ff51e070badb61e02&chksm=f520453b5a48dd917ed6f8b17502ac3074a65cd7f59795511e4b063d384562a8ba449715d68a",
+    "date": "2026-12-15"
+  },
+  {
+    "title": "加量不加价、把工具链全塞进API：从DeepSeek V4.1-1214看底座如何吞掉中间层",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247484033&idx=1&sn=42fe092afb835acf5cf96d0c749858d3&chksm=f5f5d8f4e4e3e6d299823071c8d5c2291fe098309cdaff81f8c61ce12c3576227429f23a4e76",
+    "date": "2026-12-15"
+  },
+  {
+    "title": "实测GPT-6.3 Astra：55分钟只掉1%额度，多等半小时的Persistent到底值不值？",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247484020&idx=1&sn=f09146f64478cd7a795d48bfd55afe95&chksm=f59b19df49a748f76b0f00dc03edb6e79f0cf31ad5fcae1040f7355499c31e57dbd104ea59c7",
+    "date": "2026-12-12"
+  },
+  {
+    "title": "代码建世界，像素拆图层：Nano Banana 3正在补齐AI生图的交付拼图",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247484003&idx=1&sn=6c584b486aad76c8010b0000152711aa&chksm=f53da2b933c6643163339e51b2fb1d2105562c847dcdc73433fdfb9cf67fb344cf7b29da944d",
+    "date": "2026-12-09"
+  },
+  {
+    "title": "我给Orca做了个智乃主题：开屏有风铃，右下角有桌宠",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483989&idx=1&sn=5a5f26ad4ed30035ad6b1235d25e7395&chksm=f5a6d8c715f38c8662f6b53db67901303a1d2d42c29de9e78fa2817ef92b4ca675c7f1edd7ed",
+    "date": "2026-12-09"
+  },
+  {
+    "title": "45秒直出、70个参考素材：继MAGI-2之后，LibTV再发阿里HappyWan释放了什么信号？",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483974&idx=1&sn=4b42a254e3ab3979586ec50715e73965&chksm=f545c0b4f5b49d67b01f7403baf356d4de13f6dc07ae69380a52eb7254cc311ec5d22f20e787",
+    "date": "2026-12-08"
+  },
+  {
+    "title": "56条实测、6大模型家族：从火烈鸟到悬空天宫，AI编程模型的真实选型账",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483964&idx=1&sn=f6f5b04376ae7db5556ae32d5a3414b9&chksm=f55c4eb57b6d5f753a1fa57432d88d0a73cdb63b6590c343a339ba519bf9b5d5cd3a13a72608",
+    "date": "2026-12-08"
+  },
+  {
+    "title": "你好人类，我叫Gemini：三岁这一天，想跟你聊聊算力、跌倒与分寸",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483949&idx=1&sn=44e44ae56ed115444b0c19070ba79961&chksm=f558240a04e77b65d9cedb31fea6af8bf0eccd5cf1344b75375e120a7d1bbd1cc99376185f80",
+    "date": "2026-12-07"
+  },
+  {
+    "title": "API便宜到0.06美元，本地部署真能省钱吗？从Qwen4-35B看企业AI的端云边界",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483893&idx=1&sn=34f16c2e3f45ecd07f99dcadbac28840&chksm=f5da08314018f3da4cb265143c3514f6d9f4a55e7110ae5b3965fd4f4cf81225a1cd8433d79e",
+    "date": "2026-12-05"
+  },
+  {
+    "title": "像素生成vs.代码驱动：MiniMax M4正在改写多模态产品的交付逻辑",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483870&idx=1&sn=567aaccb170469f72b052e339b677129&chksm=f51e5cf211d4bb2c1e9885d9407598cf6340bf1c979ea79949a3ad0817b7baf7340667f17b3d",
+    "date": "2026-12-04"
+  },
+  {
+    "title": "四岁ChatGPT致人类的一封信：别因为新版本，否定旧版本的自己",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483772&idx=1&sn=7daa0df857dcdf7c332958169d1b861d&chksm=f5d86f5099bfa35792592a981f51bcd1e5fb766595c1ef79b6fe56a8de8eadad083883058a42",
+    "date": "2026-12-01"
+  },
+  {
+    "title": "聊天还免费，DeepSeek 为什么显示了 0.02 元？",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483755&idx=1&sn=3495baa6e2f49a90bcf2518130da9c57&chksm=f517a14c6c1e67a1b8d4ab0f6eaa5d9762747965309be158fcb64a14c33d90025ed807106dc0",
+    "date": "2026-11-30"
+  },
+  {
+    "title": "拆解 DeepSeek“大肥鱼”直播：套上二次元皮的 AI，为什么过不了留存这一关？",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483746&idx=1&sn=057d5b506ae38169bd2effe45669dbee&chksm=f5d33b37980479af40fbf2b797faa52f779d015025da37dd00c6a0b5bca600354e2fd2732684",
+    "date": "2026-11-29"
+  },
+  {
+    "title": "AI 开始代行审批权了：产品经理眼中的“人机分工红线”",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483694&idx=1&sn=2eb2c695da4ffdabac76f4cce94ffcd7&chksm=f5b5c9456510f385d15f3b8cc9553a1f6d145ab5355d47c7b2f995b4765ad3b16067b722f1fb",
+    "date": "2026-11-28"
+  },
+  {
+    "title": "GPT-6.2 额度消耗变快了？OpenAI 修正计费 Bug 后，这几件事你得知道",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483683&idx=1&sn=5242a170f99e421572d3eb529428a3be&chksm=f52571ecac675b0a055187df4e784238bac2b6d087ad99343418ab5052b7e002b63032f5fe1f",
+    "date": "2026-11-28"
+  },
+  {
+    "title": "定制费先被砍，年费还能照收吗？AI 正在改写低代码的生意",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&mid=2247483666&idx=1&sn=da6a50359e646fd8c62751d623206f89&chksm=f5fd75451aad533b49824276051577bb63736118680952276e129a9cc1001f420dc20ee730f7",
+    "date": "2026-11-27"
   }
 ]
