@@ -26,11 +26,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           timeout -k 5s 120s python3 scripts/product_atlas.py
-          git add -- README.md docs/index.html docs/planets/index.html docs/badges/
+          git add -- README.md docs/index.html docs/planets/index.html docs/badges/ scripts/project_readmes.json
       - name: Restore the profile if product discovery failed
         id: recover
         if: failure() && steps.products.outcome == 'failure'
-        run: git restore --source=HEAD --staged --worktree -- README.md docs/
+        run: git restore --source=HEAD --staged --worktree -- README.md docs/ scripts/project_readmes.json
       - name: Sync public WeChat articles
         id: articles
         if: "!cancelled() && (steps.products.outcome == 'success' || steps.recover.outcome == 'success')"
@@ -38,7 +38,7 @@ jobs:
           WECHAT_RSS_URL: ${{ secrets.WECHAT_RSS_URL }}
         run: |
           timeout -k 5s 60s python3 scripts/wechat_articles.py
-          git add -- README.md scripts/wechat_articles.json
+          git add -- README.md scripts/wechat_articles.json docs/planets/index.html
       - name: Publish successful updates
         if: "!cancelled() && (steps.products.outcome == 'success' || steps.articles.outcome == 'success')"
         env:

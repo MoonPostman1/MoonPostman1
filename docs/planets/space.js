@@ -94,9 +94,9 @@ class Space {
     this.c.setTransform(ratio,0,0,ratio,0,0);
     const ctx=this.plate.getContext('2d');
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    this.count=Math.min(this.stars.length,Math.floor(600+w*h/450));
+    this.count=Math.min(this.stars.length,Math.floor(460+w*h/545));
     for (const {x,y,r,z} of this.stars.slice(0,this.count)) {
-      const size=.29+r**6*.98;
+      const size=.24+r**6*.86;
       ctx.fillStyle=z>.85?'#ffdebd':z>.42?'#abcdef':'#f9f3ff';
       ctx.globalAlpha=.21+.70*r;
       ctx.beginPath();
@@ -114,13 +114,36 @@ class Space {
     c.translate(w/2+dx,h/2+dy);
     const scale = 1.045+focus*.24;
     c.globalAlpha=1-focus*.51;
-    c.drawImage(this.plate,-w*scale/2,-h*scale/2,w*scale,h*scale);
+    const driftX=Math.sin(time*.055)*w*.012, driftY=Math.sin(time*.079)*h*.01;
+    c.drawImage(this.plate,-w*scale/2+driftX,-h*scale/2+driftY,w*scale,h*scale);
     const center = Math.min(w,h);
-    halo(c,0,-h*.05,center*.48,'185,100,172',.13);
-    for(let i=0;i<Math.min(32,this.count/75);i++){
+    halo(c,0,-h*.05,center*.48,'94,136,226',.13);
+    for(let i=0;i<Math.min(22,this.count/95);i++){
       const s=this.stars[i];
       c.globalAlpha=(.53+.37*Math.sin(time*(.3+s.speed)+i))*(1-focus*.5);
-      spark(c,(s.x-.5)*w,(s.y-.5)*h,1.1+s.r*1.35);
+      spark(c,(s.x-.5)*w+driftX*1.5,(s.y-.5)*h+driftY*1.5,.85+s.r*1.24);
+    }
+    // Near stars keep travelling at different speeds, even when the mouse is still.
+    for(let i=0;i<Math.min(230,this.count/9);i++){
+      const s=this.stars[100+i];
+      const x=((s.x*w+time*(2.3+12*s.z))%w)-w*.5;
+      const y=((s.y*h+time*(.4+s.z*2.3))%h)-h*.5;
+      c.globalAlpha=(1-focus*.63)*(.16+.62*s.r);
+      c.fillStyle=i%3?'#cee5ff':'#fff2d6';
+      const size=.52+1.25*s.r;
+      c.fillRect(x,y,size,size);
+    }
+    if (!rush) {
+      const pass=Math.floor(time/7), star=this.stars[pass%this.count];
+      const t=(time%7)/1.35;
+      if (t<1) {
+        const x=(.18+.33*star.x-.44*t)*w, y=(-.48+.31*star.y)*h+t*w*.14;
+        const tail=c.createLinearGradient(x,y,x+center*.19,y-center*.061);
+        tail.addColorStop(0,'#daeeff'); tail.addColorStop(1,'#6699ff00');
+        c.globalAlpha=Math.sin(t*Math.PI)*.8; c.strokeStyle=tail; c.lineWidth=1.15;
+        c.beginPath(); c.moveTo(x,y); c.lineTo(x+center*.19,y-center*.061); c.stroke();
+        spark(c,x,y,1.35);
+      }
     }
     if(rush) {
       const speed=smooth(0,.4,flight)*(1-smooth(.66,1,flight));

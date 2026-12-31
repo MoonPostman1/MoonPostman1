@@ -20,10 +20,11 @@ def link(mid, idx=1):
     return f"{mail.ARTICLE}?__biz={mail.BIZ}&mid={mid}&idx={idx}&sn={'a' * 32}"
 
 
-def item(mid, title="新文章", *, url=None, account=mail.ACCOUNT, stamp=STAMP):
+def item(mid, title="新文章", *, url=None, account=mail.ACCOUNT, stamp=STAMP,
+         excerpt="<description>private summary</description>"):
     return (f"<item><author>笔名</author><title>[{account}] {escape(title)}</title>"
             f"<link>{escape(url or link(mid))}</link><pubDate>{stamp}</pubDate>"
-            "<description>private summary</description><guid>private guid</guid></item>")
+            f"{excerpt}<guid>private guid</guid></item>")
 
 
 def feed(*items):
@@ -31,6 +32,37 @@ def feed(*items):
 
 
 class FeedTests(unittest.TestCase):
+    def test_optional_plain_text_summary_and_description_fallback(self):
+        posts = mail.parse_feed(feed(
+            item(1, excerpt="<summary> 你好\n 月亮 &amp; 星星 </summary><description>备用</description>"),
+            item(2, excerpt="<description><![CDATA[来自地球的信。]]></description>"),
+            item(3, excerpt='<summary type="html">略</summary><description>安全的备用摘要</description>'),
+            item(4, excerpt="<text>不要收录正文</text>")))
+        self.assertEqual([post.get("summary") for post in posts],
+                         ["你好 月亮 & 星星", "来自地球的信。", "安全的备用摘要", None])
+        self.assertNotIn("private", str(posts))
+
+    def test_discard_unsafe_summary_without_losing_post_or_logging_content(self):
+        fields = [
+            "<summary>正文前缀<script>hidden</script></summary>",
+            "<description><![CDATA[<img src='test'>]]></description>",
+            '<description type="html">hidden</description>',
+            '<summary private="true">hidden</summary>',
+            "<summary>hidden&#x202E;txt</summary>",
+        ]
+        for text in ("javascript:alert(1)", "https://example.org/r", "//example.org/s",
+                     "联系 someone@example.org", "网址 example.org请看", "订阅链接 feedwe.top",
+                     "访问ＨＴＴＰＳ：／／example.org", "https%3A%2F%2Fhidden", "&lt;script&gt;",
+                     "私密内容", "private summary", "API_KEY=hidden", "token=hidden",
+                     "密码 hidden", "x" * 36, "文" * (mail.MAX_SUMMARY + 1)):
+            fields.append(f"<description>{escape(text)}</description>")
+        with redirect_stderr(StringIO()) as log:
+            posts = mail.parse_feed(feed(*(item(i, excerpt=field)
+                                           for i, field in enumerate(fields, 1))))
+        self.assertEqual(len(posts), len(fields))
+        self.assertTrue(all(set(post) == {"title", "url", "date"} for post in posts))
+        self.assertEqual(log.getvalue(), "")
+
     def test_all_posts_beijing_date_stable_ties_and_url_dedup(self):
         items = [item(i, f"文章 {i}", url=link(i) + "&chksm=da34&key=private#rd")
                  for i in range(1, 9)]
@@ -103,6 +135,13 @@ class ArchiveTests(unittest.TestCase):
     def snapshot(self):
         return {file: file.read_bytes() for file in self.root.rglob("*") if file.is_file()}
 
+    def add_page(self):
+        page = self.root / "docs/planets/index.html"
+        page.parent.mkdir(parents=True)
+        page.write_bytes((f'<main><!-- product-atlas:start -->planets<!-- product-atlas:end -->\r\n'
+                          f'<section id="mail">{mail.START}old{mail.END}</section>\r\n</main>').encode())
+        return page
+
     def run_cli(self, data=None, *, offline=False, url=FEED, error=None):
         log = StringIO()
         with patch.object(mail, "ROOT", self.root), patch.dict(os.environ, {"WECHAT_RSS_URL": url}), \
@@ -132,6 +171,72 @@ class ArchiveTests(unittest.TestCase):
         self.assertLess(text.index("保留标题"), text.index("&lt;script&gt;"))
         self.assertNotIn("<details", text)
 
+    def test_offline_reader_is_static_escaped_and_keeps_original_table(self):
+        page = self.add_page()
+        self.old[1].update(title='新信 <svg onload="x">', summary="月球 & 星系")
+        self.archive.write_text(json.dumps(self.old), encoding="utf-8")
+        original = self.archive.read_bytes()
+        self.assertEqual(self.run_cli(offline=True)[0], 0)
+        reader = page.read_bytes().decode()
+        self.assertTrue(reader.startswith('<main><!-- product-atlas:start -->planets<!-- product-atlas:end -->\r\n'))
+        self.assertTrue(reader.endswith(f"{mail.END}</section>\r\n</main>"))
+        self.assertIn(mail.ACCOUNT, reader)
+        self.assertIn("共 2 篇", reader)
+        self.assertIn("新信 &lt;svg onload=&quot;x&quot;&gt;", reader)
+        self.assertIn("月球 &amp; 星系", reader)
+        self.assertEqual(reader.count('<option value="2026-12">'), 1)
+        self.assertEqual(reader.count('<details name="moon-letter" open>'), 1)
+        self.assertLess(reader.index("新信"), reader.index("早期文章"))
+        self.assertEqual(reader.count("微信阅读全文"), 2)
+        self.assertEqual(reader.count('target="_blank" rel="noopener noreferrer"'), 2)
+        self.assertIn('<time datetime="2026-12-29">2026.12.29</time>', reader)
+        self.assertNotIn("<script", reader)
+        self.assertNotIn(" style=", reader)
+        self.assertIn(escape(link(1)), reader)
+        self.assertEqual(self.archive.read_bytes(), original)
+        self.assertNotIn("月球 &amp; 星系", self.readme.read_text(encoding="utf-8"))
+        before = self.snapshot()
+        self.assertEqual(self.run_cli(offline=True)[0], 0)
+        self.assertEqual(before, self.snapshot())
+
+    def test_summary_backfill_requires_matching_account_link_title_date_and_signature(self):
+        page = self.add_page()
+        excerpt = "<summary>原摘要</summary>"
+        first = self.snapshot()
+        for conflicting_item in (
+            item(1, "改过标题", excerpt=excerpt),
+            item(1, "保留标题", excerpt=excerpt, stamp="Mon, 28 Dec 2026 14:00:00 GMT"),
+            item(1, "保留标题", excerpt=excerpt, url=link(1).replace("a" * 32, "b" * 32)),
+            item(2, "早期文章", excerpt=excerpt, stamp="Fri, 25 Dec 2026 03:00:00 GMT"),
+        ):
+            self.assertEqual(self.run_cli(feed(conflicting_item))[0], 0)
+            self.assertEqual(self.archive.read_bytes(), first[self.archive])
+            self.assertNotIn("原摘要", page.read_text(encoding="utf-8"))
+        readme = self.readme.read_bytes()
+        status, log = self.run_cli(feed(item(1, "保留标题", excerpt=excerpt, url=link(1) + "&chksm=da34")))
+        self.assertEqual(status, 0)
+        self.assertIn("added=0", log)
+        self.assertEqual(json.loads(self.archive.read_bytes()), [dict(self.old[1], summary="原摘要"), self.old[0]])
+        self.assertEqual(self.readme.read_bytes(), readme)
+        self.assertIn("原摘要", page.read_text(encoding="utf-8"))
+        previous = self.snapshot()
+        self.assertEqual(self.run_cli(feed(item(1, "保留标题", excerpt="<summary>改过摘要</summary>")))[0], 0)
+        self.assertEqual(previous, self.snapshot())
+
+    def test_safe_new_article_and_subscription_token_in_otherwise_plain_text(self):
+        page = self.add_page()
+        self.assertEqual(self.run_cli(feed(
+            item(2, excerpt="<description>新来信摘要</description>", stamp="Mon, 30 Nov 2026 14:00:00 GMT"),
+            item(3, excerpt=f"<summary>不公开 {TOKEN}</summary>")))[0], 0)
+        posts = json.loads(self.archive.read_bytes())
+        self.assertEqual(posts[-1]["summary"], "新来信摘要")
+        self.assertNotIn("summary", next(post for post in posts if post["url"] == link(3)))
+        self.assertNotIn(TOKEN.encode(), b"".join(self.snapshot().values()))
+        html = page.read_text(encoding="utf-8")
+        self.assertIn('<option value="2026-11">', html)
+        self.assertIn("新来信摘要", html)
+        self.assertNotIn("新来信摘要", self.readme.read_text(encoding="utf-8"))
+
     def test_append_only_short_link_match_replay_and_shrinking_feed(self):
         data = feed(item(1, "被修改"), item(2, "第二篇"),
                     item(3, "早期文章", stamp="Fri, 25 Dec 2026 03:00:00 GMT"))
@@ -158,7 +263,8 @@ class ArchiveTests(unittest.TestCase):
 
     def test_invalid_archive_or_markers_do_not_write(self):
         for value in [[], {}, [None], [dict(self.old[0], date="2026-02-31")],
-                      [dict(self.old[0], url="https://example.com/")], [dict(self.old[0], key=TOKEN)]]:
+                      [dict(self.old[0], url="https://example.com/")], [dict(self.old[0], key=TOKEN)],
+                      [dict(self.old[1], summary=["invalid"])], [dict(self.old[1], summary="<script>")]]:
             self.archive.write_text(json.dumps(value), encoding="utf-8")
             before = self.snapshot()
             self.assertNotEqual(self.run_cli(feed(item(2)))[0], 0)
@@ -182,6 +288,46 @@ class ArchiveTests(unittest.TestCase):
         with patch.object(mail.os, "replace", side_effect=fail_readme):
             self.assertNotEqual(self.run_cli(feed(item(2)))[0], 0)
         self.assertEqual(before, self.snapshot())
+
+    def test_invalid_page_markers_stop_every_write_and_page_failure_rolls_back(self):
+        page = self.add_page()
+        original = page.read_bytes()
+        for marks in ["", mail.END + mail.START, mail.START * 2 + mail.END,
+                      mail.START + "<!-- product-atlas:start -->" + mail.END,
+                      "<!-- product-atlas:start -->" + mail.START + mail.END + "<!-- product-atlas:end -->"]:
+            page.write_text(marks, encoding="utf-8")
+            before = self.snapshot()
+            self.assertNotEqual(self.run_cli(feed(item(2)))[0], 0)
+            self.assertEqual(before, self.snapshot())
+        page.write_bytes(original)
+        before = self.snapshot()
+        replace = os.replace
+
+        def fail_page(source, target):
+            if target == page:
+                raise OSError(FEED)
+            replace(source, target)
+
+        with patch.object(mail.os, "replace", side_effect=fail_page):
+            self.assertNotEqual(self.run_cli(feed(item(2)))[0], 0)
+        self.assertEqual(before, self.snapshot())
+
+    def test_partial_rollback_failure_still_restores_archive_and_warns(self):
+        page = self.add_page()
+        before = self.snapshot()
+        replace = os.replace
+
+        def fail_page_and_readme_restore(source, target):
+            if target == page or (target == self.readme and Path(source).read_bytes() == before[self.readme]):
+                raise OSError(FEED)
+            replace(source, target)
+
+        with patch.object(mail.os, "replace", side_effect=fail_page_and_readme_restore):
+            status, log = self.run_cli(feed(item(2)))
+        self.assertNotEqual(status, 0)
+        self.assertIn("rollback incomplete", log)
+        self.assertEqual(self.archive.read_bytes(), before[self.archive])
+        self.assertEqual(page.read_bytes(), before[page])
 
 
 if __name__ == "__main__":

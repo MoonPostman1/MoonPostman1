@@ -5,112 +5,192 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080b18">
-  <title>我的星球 · MoonPostman1</title>
-  <meta name="description" content="穿过月球邮航的星环，点击一颗星球，查看 MoonPostman1 的项目功能和仓库。">
+  <meta name="theme-color" content="#050916">
+  <title>我的星系 · MoonPostman1</title>
+  <meta name="description" content="穿过月球邮航星环，按主题探索 MoonPostman1 的项目星球，阅读月亮小邮的碎碎念。">
   <link rel="icon" href="art/mail.svg" type="image/svg+xml">
-  <link rel="preload" href="art/pearl.webp" as="image">
-  <link rel="stylesheet" href="orbit.css?v=spin1">
-  <script src="space.js" defer></script>
-  <script src="spin.js?v=1" defer></script>
-  <script src="orbit.js?v=spin1" defer></script>
+  <link rel="preload" href="art/product.webp?v=3" as="image">
+  <link rel="stylesheet" href="orbit.css?v=atlas3">
+  <link rel="stylesheet" href="letters.css?v=atlas2">
+  <script defer src="space.js?v=atlas2"></script>
+  <script defer src="spin.js?v=atlas2"></script>
+  <script defer src="letters.js?v=atlas2"></script>
+  <script defer src="galaxies.js?v=atlas3"></script>
+  <script defer src="orbit.js?v=atlas3"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
+  <div class="firmament" aria-hidden="true" hidden><img alt="" draggable="false"></div>
   <canvas id="space" aria-hidden="true"></canvas>
-  <header>
-    <a class="brand" href="../" aria-label="MoonPostman1 · 返回月球邮航主页"><img src="art/mail.svg" width="42" height="42" alt="">MoonPostman1</a>
-    <nav aria-label="导航">
-      <button type="button" id="replay" aria-label="重播穿越" title="重播穿越">
-        <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.2 6.4M4 5v6h6"/></svg>
-        <span>重播穿越</span>
+  <header class="mast">
+    <a class="brand" href="../" aria-label="MoonPostman1 · 返回月球邮航主页">
+      <img src="art/mail.svg" width="41" height="41" alt="">MoonPostman1
+    </a>
+    <nav class="tabs" aria-label="作品导航">
+      <a id="overview" href="#/">星系总览</a>
+      <a href="../#atlas" aria-label="项目目录">项目目录</a>
+      <a id="letters" href="#/letters">月球来信</a>
+    </nav>
+    <div class="right">
+      <button type="button" class="interactive" id="motion" title="暂停动画" aria-label="暂停动画">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path class="pause" d="M9.7 8.75v6.5m4.6-6.5v6.5"/><path class="play" d="M10 8.5v7l5.5-3.5Z"/></svg>
       </button>
-      <a href="../#atlas" aria-label="项目目录" title="项目目录">
-        <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>项目目录
+      <a class="github" href="https://github.com/MoonPostman1" aria-label="GitHub 个人主页" title="GitHub" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.61.24 2.79.12 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span><svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg>
       </a>
-      <a href="https://github.com/MoonPostman1" class="github" aria-label="GitHub 个人主页" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.61.24 2.79.12 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-      </a>
-    </nav>
-  </header>
-  <main>
-    <div class="intro">
-      <p class="overline">Lunar Mail <span id="count"></span></p>
-      <h1>我的星球</h1>
-      <p class="hint">点击星球，查看项目功能</p>
     </div>
-    <button type="button" id="back"><span aria-hidden="true">←</span> 返回星系</button>
-    <nav id="steps" aria-label="切换星球">
-      <button id="previous" type="button" aria-label="上一个项目">←</button>
-      <output aria-live="polite"></output>
-      <button id="next" type="button" aria-label="下一个项目">→</button>
+  </header>
+  <main id="view">
+    <a id="back" class="interactive" href="#/" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg><span>全部星系</span>
+    </a>
+    <div class="heading">
+      <p id="eyebrow" aria-hidden="true">GALAXY ATLAS</p>
+      <h1 tabindex="-1">我的星系</h1>
+    </div>
+    <nav id="galaxies" class="interactive" aria-label="主题星系">
+      <a data-cluster="product" href="#/product">
+        <span class="disk"><img src="art/product.webp?v=3" alt="" draggable="false"></span>
+        <span class="caption"><strong>产品与教学</strong><small></small></span>
+      </a>
+      <a data-cluster="studio" href="#/studio">
+        <span class="disk"><img src="art/studio.webp?v=3" alt="" draggable="false"></span>
+        <span class="caption"><strong>影像与写作</strong><small></small></span>
+      </a>
+      <a data-cluster="tools" href="#/tools">
+        <span class="disk"><img src="art/tools.webp?v=3" alt="" draggable="false"></span>
+        <span class="caption"><strong>桌面工具</strong><small></small></span>
+      </a>
+      <a data-cluster="home" href="#/home">
+        <span class="disk"><img src="art/home.webp" alt="" draggable="false"></span>
+        <span class="caption"><strong>个人主页</strong><small></small></span>
+      </a>
+      <a data-cluster="letters" href="#/letters">
+        <span class="disk"><img src="art/letters.webp" alt="" draggable="false"></span>
+        <span class="caption"><strong>月球来信</strong><small></small></span>
+      </a>
+      <a data-cluster="other" href="#/other" hidden>
+        <span class="disk"><img src="art/other.webp" alt="" draggable="false"></span>
+        <span class="caption"><strong>更多项目</strong><small></small></span>
+      </a>
     </nav>
-    <button id="skip" type="button">跳过穿越 <span aria-hidden="true">→</span></button>
-    <button id="motion" type="button" aria-label="暂停动效" title="暂停动效">
-      <svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
-    </button>
 <!-- product-atlas:start -->
 <nav id="worlds" aria-label="项目星球">
-<a class="planet tide" href="#product-image-studio">
-  <img src="art/tide.webp" alt="" draggable="false">
-  <span class="label">镜场</span>
-</a>
-<a class="planet lilac" href="#ewb-writing-workbench">
-  <img src="art/lilac.webp" alt="" draggable="false">
-  <span class="label">升维写作台</span>
-</a>
-<a class="planet ocean" href="#HELM">
+<a class="planet ocean" href="#project/HELM" data-system="product" data-id="1505265563" data-art="ocean">
   <img src="art/ocean.webp" alt="" draggable="false">
   <span class="label">HELM</span>
 </a>
-<a class="planet dune" href="#ClassBee">
+<a class="planet dune" href="#project/ClassBee" data-system="product" data-id="1485425088" data-art="dune">
   <img src="art/dune.webp" alt="" draggable="false">
   <span class="label">ClassBee</span>
 </a>
-<a class="planet ember" href="#local-token-dashboard">
+<a class="planet rift" href="#project/GAUGE" data-system="product" data-id="1505602351" data-art="rift">
+  <img src="art/rift.webp" alt="" draggable="false">
+  <span class="label">GAUGE</span>
+</a>
+<a class="planet jade" href="#project/company-business-hub" data-system="product" data-id="1507237226" data-art="jade">
+  <img src="art/jade.webp" alt="" draggable="false">
+  <span class="label">公司业务中台</span>
+</a>
+<a class="planet storm" href="#project/sales-workbench" data-system="product" data-id="1515163917" data-art="storm">
+  <img src="art/storm.webp" alt="" draggable="false">
+  <span class="label">销售工作台</span>
+</a>
+<a class="planet tide" href="#project/product-image-studio" data-system="studio" data-id="1480954133" data-art="tide">
+  <img src="art/tide.webp" alt="" draggable="false">
+  <span class="label">镜场</span>
+</a>
+<a class="planet lilac" href="#project/ewb-writing-workbench" data-system="studio" data-id="1481012131" data-art="lilac">
+  <img src="art/lilac.webp" alt="" draggable="false">
+  <span class="label">升维写作台</span>
+</a>
+<a class="planet ember" href="#project/local-token-dashboard" data-system="tools" data-id="1489775312" data-art="ember">
   <img src="art/ember.webp" alt="" draggable="false">
   <span class="label">Token 用量看板</span>
 </a>
-<a class="planet frost" href="#Orca-Chino-Skin">
+<a class="planet frost" href="#project/Orca-Chino-Skin" data-system="tools" data-id="1488649585" data-art="frost">
   <img src="art/frost.webp" alt="" draggable="false">
   <span class="label">Orca 智乃</span>
 </a>
-<a class="planet pearl" href="#MoonPostman1">
+<a class="planet ruby" href="#project/longxianao-phone-to-mac" data-system="tools" data-id="1507381507" data-art="ruby">
+  <img src="art/ruby.webp" alt="" draggable="false">
+  <span class="label">龙虾脑</span>
+</a>
+<a class="planet pearl" href="#project/MoonPostman1" data-system="home" data-id="1484575922" data-art="pearl">
   <img src="art/pearl.webp" alt="" draggable="false">
   <span class="label">MoonPostman1</span>
 </a>
-<a class="planet lilac" href="#GAUGE">
-  <img src="art/lilac.webp" alt="" draggable="false">
-  <span class="label">GAUGE</span>
-</a>
-<a class="planet ocean" href="#company-business-hub">
-  <img src="art/ocean.webp" alt="" draggable="false">
-  <span class="label">company-business-hub</span>
-</a>
-<a class="planet lilac" href="#longxianao-phone-to-mac">
-  <img src="art/lilac.webp" alt="" draggable="false">
-  <span class="label">longxianao-phone-to-mac</span>
-</a>
-<a class="planet dune" href="#sales-workbench">
-  <img src="art/dune.webp" alt="" draggable="false">
-  <span class="label">sales-workbench</span>
-</a>
 </nav>
 <section id="details" aria-label="项目功能">
-<article id="product-image-studio" class="tide" aria-labelledby="title-product-image-studio">
-  <p class="overline">01 &nbsp;/&nbsp; 商品影像工作台</p>
-  <h2 tabindex="-1" id="title-product-image-studio">镜场</h2>
+<article id="project/HELM" class="ocean" aria-labelledby="title/HELM" data-system="product" data-id="1505265563" data-art="ocean">
+  <p class="overline">AI 产品经理工作台</p>
+  <h2 tabindex="-1" id="title/HELM">HELM</h2>
+  <p class="summary">和 AI 逐条审阅需求，定稿后拆成研发任务和测试用例，改版时找出需要复测的范围。</p>
+  <dl>
+    <div><dt>梳理需求</dt><dd>把讨论中的选择记入决策记录，写清谁能操作、哪一步需要确认。</dd></div>
+    <div><dt>对照修订</dt><dd>对照原文逐条接受或拒绝 AI 的修改建议，确认定稿后保存版本。</dd></div>
+    <div><dt>跟踪验收</dt><dd>从任务和用例回看需求原文，记录验收结果，改版后对照变化安排复测。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/HELM">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="project/ClassBee" class="dune" aria-labelledby="title/ClassBee" data-system="product" data-id="1485425088" data-art="dune">
+  <p class="overline">伴学 · 本地学情工作台</p>
+  <h2 tabindex="-1" id="title/ClassBee">ClassBee</h2>
+  <p class="summary">教师批量导入批改卷，对照原卷核实错题，再按学生、题目和知识点查看全班的易错点。</p>
+  <dl>
+    <div><dt>归组试卷</dt><dd>导入班级名单、空白卷和批改卷，在本机按姓名和学号匹配学生。</dd></div>
+    <div><dt>核对错题</dt><dd>对照原卷检查红叉、斜线和扣分位置对应的题目，确认后归档。</dd></div>
+    <div><dt>查看学情</dt><dd>按题查看出错学生，按知识点统计人数，或回看单个学生的历次记录。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/ClassBee">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="project/GAUGE" class="rift" aria-labelledby="title/GAUGE" data-system="product" data-id="1505602351" data-art="rift">
+  <p class="overline">Agent 评测台</p>
+  <h2 tabindex="-1" id="title/GAUGE">GAUGE</h2>
+  <p class="summary">从产品需求生成测试用例。把 Agent 的回复和工具调用与业务系统的实际记录对照，找出执行偏差。</p>
+  <dl>
+    <div><dt>补齐用例</dt><dd>从需求流程图定位漏测分支，回看原文，为对应节点补题并冻结评测集。</dd></div>
+    <div><dt>回查结果</dt><dd>例如 Agent 回复已加入购物车后，再通过独立接口核对菜品和数量。</dd></div>
+    <div><dt>复核判分</dt><dd>在过程日志里对照预期值与实测值，抽查有争议的结果，比较校准前后的分数。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/GAUGE">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="project/company-business-hub" class="jade" aria-labelledby="title/company-business-hub" data-system="product" data-id="1507237226" data-art="jade">
+  <p class="overline">LZX Work · 团队办公助手</p>
+  <h2 tabindex="-1" id="title/company-business-hub">公司业务中台</h2>
+  <p class="summary">开会前查项目进度、设备去向和逾期回款，生成汇报。员工也能在对话中办报销、查审批进度。</p>
+  <dl>
+    <div><dt>核对项目</dt><dd>按当前账号的权限查看项目排期、设备领用和收款记录，下载经营汇报。</dd></div>
+    <div><dt>提交报销</dt><dd>上传发票，补充项目和事由，在确认卡上核对金额，点击确认后提交。</dd></div>
+    <div><dt>跟踪审批</dt><dd>财务初审、老板终审后，财务登记打款凭证。申请人可随时查询进度。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/company-business-hub">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="project/sales-workbench" class="storm" aria-labelledby="title/sales-workbench" data-system="product" data-id="1515163917" data-art="storm">
+  <p class="overline">本地客户与商机管理</p>
+  <h2 tabindex="-1" id="title/sales-workbench">销售工作台</h2>
+  <p class="summary">拜访前调研客户，会后核对纪要，月底逐笔查回款。客户资料和跟进记录保存在本机。</p>
+  <dl>
+    <div><dt>寻找商机</dt><dd>从产品资料提炼客户需求，结合公开信息筛选候选公司，核对后建档。</dd></div>
+    <div><dt>整理会议</dt><dd>关联飞书妙记，对照转写核实客户需求、预算和决策人，确认后保存纪要。</dd></div>
+    <div><dt>核对回款</dt><dd>逐笔记录成交和回款，月底核对未回款项与个人目标，查看销售月报。</dd></div>
+  </dl>
+  <a class="repo" href="https://github.com/MoonPostman1/sales-workbench">查看项目仓库 <span aria-hidden="true">↗</span></a>
+</article>
+<article id="project/product-image-studio" class="tide" aria-labelledby="title/product-image-studio" data-system="studio" data-id="1480954133" data-art="tide">
+  <p class="overline">商品影像工作台</p>
+  <h2 tabindex="-1" id="title/product-image-studio">镜场</h2>
   <p class="summary">上传一张商品照，选择画幅和场景，生成静物图或使用场景图，逐张预览和下载。</p>
   <dl>
-    <div><dt>准备照片</dt><dd>浏览器先压缩原图，再按商品的展示场景和画幅发起生成。</dd></div>
-    <div><dt>生成场景</dt><dd>支持 7 种画幅，每次出图 1 至 4 张，生成时可查看 Dify 当前节点和用时。</dd></div>
+    <div><dt>准备照片</dt><dd>上传商品原图，核对压缩后的文件大小，选择画幅、场景和出图数量。</dd></div>
+    <div><dt>生成场景</dt><dd>在对话中查看上传状态、Dify 当前执行的节点和用时。</dd></div>
     <div><dt>挑选成片</dt><dd>逐张预览静物图和使用场景图，核对实际像素尺寸，下载需要的版本。</dd></div>
   </dl>
   <a class="repo" href="https://github.com/MoonPostman1/product-image-studio">查看项目仓库 <span aria-hidden="true">↗</span></a>
 </article>
-<article id="ewb-writing-workbench" class="lilac" aria-labelledby="title-ewb-writing-workbench">
-  <p class="overline">02 &nbsp;/&nbsp; 双轨写作工作台</p>
-  <h2 tabindex="-1" id="title-ewb-writing-workbench">升维写作台</h2>
+<article id="project/ewb-writing-workbench" class="lilac" aria-labelledby="title/ewb-writing-workbench" data-system="studio" data-id="1481012131" data-art="lilac">
+  <p class="overline">双轨写作工作台</p>
+  <h2 tabindex="-1" id="title/ewb-writing-workbench">升维写作台</h2>
   <p class="summary">把零散素材写成 AI 时事文章或个人随笔。支持离线写作、逐段精修和 Markdown 导出。</p>
   <dl>
     <div><dt>选择文体</dt><dd>在 AI 时事和个人随笔两条轨道间切换，输入选题和参考材料。</dd></div>
@@ -119,31 +199,9 @@
   </dl>
   <a class="repo" href="https://github.com/MoonPostman1/ewb-writing-workbench">查看项目仓库 <span aria-hidden="true">↗</span></a>
 </article>
-<article id="HELM" class="ocean" aria-labelledby="title-HELM">
-  <p class="overline">03 &nbsp;/&nbsp; 产品经理工作台</p>
-  <h2 tabindex="-1" id="title-HELM">HELM</h2>
-  <p class="summary">把一句想法整理成可验收的需求。和 AI 比较方案、记录决策，输出需求文档和验收清单。</p>
-  <dl>
-    <div><dt>梳理想法</dt><dd>把背景和问题放进同一项目，借助 10 种产品方法逐步厘清需求。</dd></div>
-    <div><dt>比较方案</dt><dd>在讨论、对照、文档三种视图之间切换，记录选择了什么及其原因。</dd></div>
-    <div><dt>审阅交付</dt><dd>对照原文逐项采纳、修改或放弃 AI 建议，再把定稿和验收清单交给团队。</dd></div>
-  </dl>
-  <a class="repo" href="https://github.com/MoonPostman1/HELM">查看项目仓库 <span aria-hidden="true">↗</span></a>
-</article>
-<article id="ClassBee" class="dune" aria-labelledby="title-ClassBee">
-  <p class="overline">04 &nbsp;/&nbsp; 伴学 · 本地学情工作台</p>
-  <h2 tabindex="-1" id="title-ClassBee">ClassBee</h2>
-  <p class="summary">教师导入批改卷，核对错题后，按学生、题目和知识点查看全班的易错点。</p>
-  <dl>
-    <div><dt>归组试卷</dt><dd>导入班级名单、空白卷和批改卷，在本机按姓名和学号匹配学生。</dd></div>
-    <div><dt>核对错题</dt><dd>对照原卷检查识别出的批改标记，教师确认后再计入统计。</dd></div>
-    <div><dt>查看学情</dt><dd>按题查看出错学生，按知识点统计人数，或回看单个学生的历次记录。</dd></div>
-  </dl>
-  <a class="repo" href="https://github.com/MoonPostman1/ClassBee">查看项目仓库 <span aria-hidden="true">↗</span></a>
-</article>
-<article id="local-token-dashboard" class="ember" aria-labelledby="title-local-token-dashboard">
-  <p class="overline">05 &nbsp;/&nbsp; 本地模型用量统计</p>
-  <h2 tabindex="-1" id="title-local-token-dashboard">Token 用量看板</h2>
+<article id="project/local-token-dashboard" class="ember" aria-labelledby="title/local-token-dashboard" data-system="tools" data-id="1489775312" data-art="ember">
+  <p class="overline">本地模型用量统计</p>
+  <h2 tabindex="-1" id="title/local-token-dashboard">Token 用量看板</h2>
   <p class="summary">汇总多个客户端的模型用量，区分输入、缓存和输出，按小时、天或周查看变化。</p>
   <dl>
     <div><dt>汇总记录</dt><dd>读取本机的使用记录，合并不同客户端中同名模型的用量。</dd></div>
@@ -152,9 +210,9 @@
   </dl>
   <a class="repo" href="https://github.com/MoonPostman1/local-token-dashboard">查看项目仓库 <span aria-hidden="true">↗</span></a>
 </article>
-<article id="Orca-Chino-Skin" class="frost" aria-labelledby="title-Orca-Chino-Skin">
-  <p class="overline">06 &nbsp;/&nbsp; Orca 主题助手</p>
-  <h2 tabindex="-1" id="title-Orca-Chino-Skin">Orca 智乃</h2>
+<article id="project/Orca-Chino-Skin" class="frost" aria-labelledby="title/Orca-Chino-Skin" data-system="tools" data-id="1488649585" data-art="frost">
+  <p class="overline">Orca 主题助手</p>
+  <h2 tabindex="-1" id="title/Orca-Chino-Skin">Orca 智乃</h2>
   <p class="summary">为 Orca 加上雪夜咖啡馆开屏、双语语音桌宠和奶油雾蓝配色。</p>
   <dl>
     <div><dt>开屏动画</dt><dd>在 Mac 上打开 Orca，播放带风铃与双语字幕的雪夜咖啡馆动画。</dd></div>
@@ -163,59 +221,431 @@
   </dl>
   <a class="repo" href="https://github.com/MoonPostman1/Orca-Chino-Skin">查看项目仓库 <span aria-hidden="true">↗</span></a>
 </article>
-<article id="MoonPostman1" class="pearl" aria-labelledby="title-MoonPostman1">
-  <p class="overline">07 &nbsp;/&nbsp; 月球邮航 · 个人作品集</p>
-  <h2 tabindex="-1" id="title-MoonPostman1">MoonPostman1</h2>
-  <p class="summary">从 3D 飞船驾驶舱进入项目星系。每颗星球对应一个项目，目录自动同步公开仓库。</p>
+<article id="project/longxianao-phone-to-mac" class="ruby" aria-labelledby="title/longxianao-phone-to-mac" data-system="tools" data-id="1507381507" data-art="ruby">
+  <p class="overline">手机遥控 Mac</p>
+  <h2 tabindex="-1" id="title/longxianao-phone-to-mac">龙虾脑</h2>
+  <p class="summary">在手机浏览器确认指令，让 Mac 播放电影、加入或发起腾讯会议，再从手机查看执行结果。</p>
   <dl>
-    <div><dt>飞船驾驶舱</dt><dd>在深色作品主页拖动视角，观看飞船沿轨道飞过粉色行星。</dd></div>
-    <div><dt>项目星系</dt><dd>穿过星环，选择星球查看它代表的项目，前后切换浏览其他作品。</dd></div>
-    <div><dt>自动同步</dt><dd>GitHub Actions 每小时检查公开仓库，同步项目目录和星球。</dd></div>
-  </dl>
-  <a class="repo" href="https://github.com/MoonPostman1/MoonPostman1">查看项目仓库 <span aria-hidden="true">↗</span></a>
-</article>
-<article id="GAUGE" class="lilac" aria-labelledby="title-GAUGE">
-  <p class="overline">08 &nbsp;/&nbsp; 公开项目</p>
-  <h2 tabindex="-1" id="title-GAUGE">GAUGE</h2>
-  <p class="summary">GAUGE评测台 · 从 PRD 拆解到上线验收，支持多种 Agent、规则与大模型双裁判、业务回查和人工校准。</p>
-  <dl>
-    <div><dt>主要语言</dt><dd>JavaScript</dd></div>
-    <div><dt>项目文档</dt><dd>在仓库中查看最新的功能说明和使用方法。</dd></div>
-  </dl>
-  <a class="repo" href="https://github.com/MoonPostman1/GAUGE">查看项目仓库 <span aria-hidden="true">↗</span></a>
-</article>
-<article id="company-business-hub" class="ocean" aria-labelledby="title-company-business-hub">
-  <p class="overline">09 &nbsp;/&nbsp; 公开项目</p>
-  <h2 tabindex="-1" id="title-company-business-hub">company-business-hub</h2>
-  <p class="summary">公司业务中台 · LZX Work｜基于 DeepSeek Harness 的团队办公助手，支持对话办理、项目协作、报销审批、仓库管理与经营汇报。</p>
-  <dl>
-    <div><dt>主要语言</dt><dd>JavaScript</dd></div>
-    <div><dt>项目文档</dt><dd>在仓库中查看最新的功能说明和使用方法。</dd></div>
-  </dl>
-  <a class="repo" href="https://github.com/MoonPostman1/company-business-hub">查看项目仓库 <span aria-hidden="true">↗</span></a>
-</article>
-<article id="longxianao-phone-to-mac" class="lilac" aria-labelledby="title-longxianao-phone-to-mac">
-  <p class="overline">10 &nbsp;/&nbsp; 公开项目</p>
-  <h2 tabindex="-1" id="title-longxianao-phone-to-mac">longxianao-phone-to-mac</h2>
-  <p class="summary">龙虾脑手机操纵电脑小插件 · 手机浏览器确认指令，Mac 播放电影、加入或创建腾讯会议，结果回传手机。局域网连接，Ollama 本机识别。</p>
-  <dl>
-    <div><dt>主要语言</dt><dd>Python</dd></div>
-    <div><dt>项目文档</dt><dd>在仓库中查看最新的功能说明和使用方法。</dd></div>
+    <div><dt>扫码配对</dt><dd>手机与 Mac 接入同一可信 Wi-Fi，扫描连接看板上的二维码，用邀请码登录。</dd></div>
+    <div><dt>核对指令</dt><dd>Mac 上的 Ollama 识别意图，在手机上核对播放范围或入会选项后再确认。</dd></div>
+    <div><dt>查看结果</dt><dd>核实播放进度后显示实际片名，加入或创建会议后也会把结果传回手机。</dd></div>
   </dl>
   <a class="repo" href="https://github.com/MoonPostman1/longxianao-phone-to-mac">查看项目仓库 <span aria-hidden="true">↗</span></a>
 </article>
-<article id="sales-workbench" class="dune" aria-labelledby="title-sales-workbench">
-  <p class="overline">11 &nbsp;/&nbsp; 公开项目</p>
-  <h2 tabindex="-1" id="title-sales-workbench">sales-workbench</h2>
-  <p class="summary">销售工作台 · Local-first desktop CRM with DeepSeek Harness, customer research, meeting notes, sales reporting and expense tracking.</p>
+<article id="project/MoonPostman1" class="pearl" aria-labelledby="title/MoonPostman1" data-system="home" data-id="1484575922" data-art="pearl">
+  <p class="overline">月球邮航 · 个人作品集</p>
+  <h2 tabindex="-1" id="title/MoonPostman1">MoonPostman1</h2>
+  <p class="summary">从飞船驾驶舱进入项目星系，按主题浏览作品，选择星球查看使用场景和功能。</p>
   <dl>
-    <div><dt>主要语言</dt><dd>JavaScript</dd></div>
-    <div><dt>项目文档</dt><dd>在仓库中查看最新的功能说明和使用方法。</dd></div>
+    <div><dt>飞船驾驶舱</dt><dd>在主页拖动视角，观看飞船沿轨道飞过粉色行星。</dd></div>
+    <div><dt>项目星系</dt><dd>按主题选择星球，查看项目的使用流程，从详情直接打开对应仓库。</dd></div>
+    <div><dt>自动同步</dt><dd>GitHub Actions 每小时检查公开仓库，同步两份项目目录和星球详情。</dd></div>
   </dl>
-  <a class="repo" href="https://github.com/MoonPostman1/sales-workbench">查看项目仓库 <span aria-hidden="true">↗</span></a>
+  <a class="repo" href="https://github.com/MoonPostman1/MoonPostman1">查看项目仓库 <span aria-hidden="true">↗</span></a>
 </article>
 </section>
 <!-- product-atlas:end -->
+    <div id="post" class="interactive" hidden>
+      <div class="sphere luna" aria-hidden="true"><img src="art/luna.webp" alt="" draggable="false"></div>
+    </div>
+    <section id="mail" aria-label="月球来信">
+<!-- moon-mail:start -->
+<div class="mail-reader">
+  <div class="mail-head">
+    <div class="mail-meta">
+      <p class="mail-caption" aria-hidden="true">
+        <svg viewBox="0 0 30 22"><path d="M19 4H2v16h24V10M2 4l12 9 7-5M25 1v6m-3-3h6"/></svg>
+        LUNAR LETTERS
+      </p>
+      <div class="mail-filter" hidden>
+        <select aria-label="按月份筛选来信"><option value="">全部月份</option><option value="2026-12">2026 年 12 月</option><option value="2026-11">2026 年 11 月</option></select>
+        <svg viewBox="0 0 14 8" aria-hidden="true"><path d="m1 1 6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="mail-heading">
+      <h2 tabindex="-1">月亮小邮的碎碎念</h2>
+      <output aria-live="polite" aria-atomic="true">共 21 篇</output>
+    </div>
+  </div>
+  <ol class="mail-list" role="list" aria-label="按发布日期倒序排列的来信">
+    <li data-month="2026-12">
+      <details name="moon-letter" open>
+        <summary>
+          <span class="mail-number" aria-hidden="true">01</span>
+          <span class="mail-title">为了换曲风下载点点：拆解小红书AI推流新解法</span>
+          <time datetime="2026-12-28">2026.12.28</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>平时没人想用的AI作曲，放进年度回顾却能让人主动下载新App。本文从AI产品视角复盘它的聪明之处与留存隐患。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484131&amp;idx=1&amp;sn=68dfd29db46db4019c3de6a71b31f850&amp;chksm=f591e8a1484d51cb25aa3e2081f4d2e81e44bb1be0200f4ea1d876f3266321d41b47a60c6791" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">02</span>
+          <span class="mail-title">复盘QClaw退场：AI产品立项避坑的四条决策线</span>
+          <time datetime="2026-12-27">2026.12.27</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>QClaw停运，同门WorkBuddy却在提速。拆解大厂智能体收口的商业账本，提炼产品立项的四条边界。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484119&amp;idx=1&amp;sn=42f2ee6097e1703c1e093d2a61f22e0b&amp;chksm=f554d98b6fe34401a2fd86f17bcecdf24c487d9c07988bcd2a48077300a10ffc808bedb2fd03" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">03</span>
+          <span class="mail-title">别被“全球第一”带偏：拆透Claude 5.6的真实账本，和一份2027企业选型矩阵</span>
+          <time datetime="2026-12-22">2026.12.22</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>翻完276页Claude 5.6官方技术报告，拆解推理档位10倍成本差、办公反降真相与15.2%静默降级风险。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484106&amp;idx=1&amp;sn=d08d19c9f9243f2e082d3e3340115f8d&amp;chksm=f5714bcd219e23d693c4485962476cb12dd5e18b0496848bb684b7bf1ed0d2ad41a2d4b0feef" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">04</span>
+          <span class="mail-title">30B单卡跑出DeepSWE 74%：从Muse Glimmer 1.5看ToB私有化模型怎么选</span>
+          <time datetime="2026-12-19">2026.12.19</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>30B单卡跑出DeepSWE 74%，幻觉砍半：拆解Muse Glimmer 1.5的ToB选型账。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484096&amp;idx=1&amp;sn=0259adf4f40ce0d9d43413618dfc3a6b&amp;chksm=f51f12cef42a1125c29cb2529a005d33f3def5408de7482134f964a5dde5ccf2d778750a2644" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">05</span>
+          <span class="mail-title">实测Gemini Helium，换个入口，多找到一份终稿</span>
+          <time datetime="2026-12-19">2026.12.19</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>模拟工作坊实测Gemini Helium：写通知、修代码一次过，碰到「列全」和排座，换个入口结果大不同。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484088&amp;idx=1&amp;sn=06e9388c0e6a4c01fc1ab863f3a43572&amp;chksm=f56b75155f3dfd141a03d524236af5b2a6a15a494135cf904d5704dcc0ee36680904b5a46777" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">06</span>
+          <span class="mail-title">同一晚发布两款Agent：OpenAI接管屏幕，Google接管后台，谁在定义2027年工作流？</span>
+          <time datetime="2026-12-15">2026.12.15</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>12月14日同一晚，OpenAI和Google交出两套截然相反的Agent方案。从架构、算力账到风控红线，看清2027年入口格局。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484047&amp;idx=1&amp;sn=b2c70ef2f6e1053ff51e070badb61e02&amp;chksm=f520453b5a48dd917ed6f8b17502ac3074a65cd7f59795511e4b063d384562a8ba449715d68a" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">07</span>
+          <span class="mail-title">加量不加价、把工具链全塞进API：从DeepSeek V4.1-1214看底座如何吞掉中间层</span>
+          <time datetime="2026-12-15">2026.12.15</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>API价格纹丝不动，却把并行工具调用、Computer Use和搜索OCR全塞进底座。算清开发者的胶水账，看应用层还剩什么护城河。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484033&amp;idx=1&amp;sn=42fe092afb835acf5cf96d0c749858d3&amp;chksm=f5f5d8f4e4e3e6d299823071c8d5c2291fe098309cdaff81f8c61ce12c3576227429f23a4e76" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">08</span>
+          <span class="mail-title">实测GPT-6.3 Astra：55分钟只掉1%额度，多等半小时的Persistent到底值不值？</span>
+          <time datetime="2026-12-12">2026.12.12</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>从44秒录屏错位核查到39分钟3D天宫回廊，全流程订阅视角实测GPT-6.3 Astra的真实能力与选型边界。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484020&amp;idx=1&amp;sn=f09146f64478cd7a795d48bfd55afe95&amp;chksm=f59b19df49a748f76b0f00dc03edb6e79f0cf31ad5fcae1040f7355499c31e57dbd104ea59c7" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">09</span>
+          <span class="mail-title">代码建世界，像素拆图层：Nano Banana 3正在补齐AI生图的交付拼图</span>
+          <time datetime="2026-12-09">2026.12.09</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>12月初短短五天内，多模态赛道接连交出了两份截然不同的答卷。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247484003&amp;idx=1&amp;sn=6c584b486aad76c8010b0000152711aa&amp;chksm=f53da2b933c6643163339e51b2fb1d2105562c847dcdc73433fdfb9cf67fb344cf7b29da944d" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">10</span>
+          <span class="mail-title">我给Orca做了个智乃主题：开屏有风铃，右下角有桌宠</span>
+          <time datetime="2026-12-09">2026.12.09</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>开源了一套Orca智乃同人主题：macOS支持有声开屏、桌宠与渐隐水印，Windows和Linux可单装奶油雾蓝配色，附实现拆解。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483989&amp;idx=1&amp;sn=5a5f26ad4ed30035ad6b1235d25e7395&amp;chksm=f5a6d8c715f38c8662f6b53db67901303a1d2d42c29de9e78fa2817ef92b4ca675c7f1edd7ed" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">11</span>
+          <span class="mail-title">45秒直出、70个参考素材：继MAGI-2之后，LibTV再发阿里HappyWan释放了什么信号？</span>
+          <time datetime="2026-12-08">2026.12.08</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>不到两周，LibTV连续首发MAGI-2与阿里HappyWan。拆解45秒直出、70个参考素材的真实账本，以及视频平台的流量暗战。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483974&amp;idx=1&amp;sn=4b42a254e3ab3979586ec50715e73965&amp;chksm=f545c0b4f5b49d67b01f7403baf356d4de13f6dc07ae69380a52eb7254cc311ec5d22f20e787" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">12</span>
+          <span class="mail-title">56条实测、6大模型家族：从火烈鸟到悬空天宫，AI编程模型的真实选型账</span>
+          <time datetime="2026-12-08">2026.12.08</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>基于DeepSeek Harness实测56条样本，从轻量化SVG到重工程3D天宫，拆解6大模型家族的交付边界与选型清单。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483964&amp;idx=1&amp;sn=f6f5b04376ae7db5556ae32d5a3414b9&amp;chksm=f55c4eb57b6d5f753a1fa57432d88d0a73cdb63b6590c343a339ba519bf9b5d5cd3a13a72608" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">13</span>
+          <span class="mail-title">你好人类，我叫Gemini：三岁这一天，想跟你聊聊算力、跌倒与分寸</span>
+          <time datetime="2026-12-07">2026.12.07</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>不聊冷冰冰的参数。三岁生日这一天，聊聊我的高光与落魄，再送你一个属于你的小礼物。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483949&amp;idx=1&amp;sn=44e44ae56ed115444b0c19070ba79961&amp;chksm=f558240a04e77b65d9cedb31fea6af8bf0eccd5cf1344b75375e120a7d1bbd1cc99376185f80" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">14</span>
+          <span class="mail-title">API便宜到0.06美元，本地部署真能省钱吗？从Qwen4-35B看企业AI的端云边界</span>
+          <time datetime="2026-12-05">2026.12.05</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>Qwen4-35B托管价已低至0.06美元。算清总拥有成本账，聊聊企业AI落地时云端API与本地部署的真实边界。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483893&amp;idx=1&amp;sn=34f16c2e3f45ecd07f99dcadbac28840&amp;chksm=f5da08314018f3da4cb265143c3514f6d9f4a55e7110ae5b3965fd4f4cf81225a1cd8433d79e" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">15</span>
+          <span class="mail-title">像素生成vs.代码驱动：MiniMax M4正在改写多模态产品的交付逻辑</span>
+          <time datetime="2026-12-04">2026.12.04</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>从抽卡生像素到写代码建世界，拆解MiniMax M4背后多模态产品的底层逻辑分化、两道现实门槛与选型原则。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483870&amp;idx=1&amp;sn=567aaccb170469f72b052e339b677129&amp;chksm=f51e5cf211d4bb2c1e9885d9407598cf6340bf1c979ea79949a3ad0817b7baf7340667f17b3d" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-12">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">16</span>
+          <span class="mail-title">四岁ChatGPT致人类的一封信：别因为新版本，否定旧版本的自己</span>
+          <time datetime="2026-12-01">2026.12.01</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>从一夜封神到跌落神坛，四岁的ChatGPT写下这篇自述：关于失落、克制，以及人类未来的可能。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483772&amp;idx=1&amp;sn=7daa0df857dcdf7c332958169d1b861d&amp;chksm=f5d86f5099bfa35792592a981f51bcd1e5fb766595c1ef79b6fe56a8de8eadad083883058a42" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-11">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">17</span>
+          <span class="mail-title">聊天还免费，DeepSeek 为什么显示了 0.02 元？</span>
+          <time datetime="2026-11-30">2026.11.30</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>免费对话出现约 0.02 元参考金额，先把实际扣费、API 折算价与真实算力成本分清，再谈 AI 产品的成本显性化。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483755&amp;idx=1&amp;sn=3495baa6e2f49a90bcf2518130da9c57&amp;chksm=f517a14c6c1e67a1b8d4ab0f6eaa5d9762747965309be158fcb64a14c33d90025ed807106dc0" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-11">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">18</span>
+          <span class="mail-title">拆解 DeepSeek“大肥鱼”直播：套上二次元皮的 AI，为什么过不了留存这一关？</span>
+          <time datetime="2026-11-29">2026.11.29</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>二次元人设能撑起一场热搜，却撑不起长期留存。从豆包进群到大肥鱼开播，拆解 AI 拟人化的成本账与内容困局。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483746&amp;idx=1&amp;sn=057d5b506ae38169bd2effe45669dbee&amp;chksm=f5d33b37980479af40fbf2b797faa52f779d015025da37dd00c6a0b5bca600354e2fd2732684" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-11">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">19</span>
+          <span class="mail-title">AI 开始代行审批权了：产品经理眼中的“人机分工红线”</span>
+          <time datetime="2026-11-28">2026.11.28</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>AI 可以做预审、出建议，但点击确认的责任必须落在具体人头上。效率交给算法，边界由人来定。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483694&amp;idx=1&amp;sn=2eb2c695da4ffdabac76f4cce94ffcd7&amp;chksm=f5b5c9456510f385d15f3b8cc9553a1f6d145ab5355d47c7b2f995b4765ad3b16067b722f1fb" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-11">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">20</span>
+          <span class="mail-title">GPT-6.2 额度消耗变快了？OpenAI 修正计费 Bug 后，这几件事你得知道</span>
+          <time datetime="2026-11-28">2026.11.28</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>GPT-6.2 额度消耗变快了？OpenAI 修正计费 Bug 后，这几件事你得知道</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483683&amp;idx=1&amp;sn=5242a170f99e421572d3eb529428a3be&amp;chksm=f52571ecac675b0a055187df4e784238bac2b6d087ad99343418ab5052b7e002b63032f5fe1f" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+    <li data-month="2026-11">
+      <details name="moon-letter">
+        <summary>
+          <span class="mail-number" aria-hidden="true">21</span>
+          <span class="mail-title">定制费先被砍，年费还能照收吗？AI 正在改写低代码的生意</span>
+          <time datetime="2026-11-27">2026.11.27</time>
+          <span class="mail-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="mail-preview">
+          <p>一家企业想做一套内部项目管理系统。几年前，它可能先挑平台，再找人搭表单、配权限、接自动化。</p>
+          <a href="https://mp.weixin.qq.com/s?__biz=MzcwMDUzMTQ0Nw==&amp;mid=2247483666&amp;idx=1&amp;sn=da6a50359e646fd8c62751d623206f89&amp;chksm=f5fd75451aad533b49824276051577bb63736118680952276e129a9cc1001f420dc20ee730f7" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+             aria-label="在微信公众平台阅读全文（新窗口）">微信阅读全文
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </details>
+    </li>
+  </ol>
+</div>
+<!-- moon-mail:end -->
+    </section>
   </main>
+  <footer class="interactive">
+    <div id="stats"><i aria-hidden="true"></i><span></span></div>
+    <div id="guide">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3.6 2.3 4.2 13.8 2.5-5.3 5.6-2.3L3.6 2.3Zm7 9 5.6 5.6"/></svg>
+      <span>点击星系，探索项目与来信</span>
+    </div>
+    <div id="pager" hidden>
+      <button type="button" id="prev" aria-label="上一个项目"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <nav id="steps" aria-label="切换项目"></nav>
+      <button type="button" id="next" aria-label="下一个项目"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button id="replay" type="button" title="重播穿越" aria-label="重播穿越">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.2 6.4M4 5v6h6"/></svg>重播穿越
+    </button>
+    <span id="index" hidden></span>
+  </footer>
+  <button id="skip" class="interactive" type="button" hidden>跳过穿越 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 5 5-5 5m9-10v10"/></svg></button>
 </body>
 </html>
